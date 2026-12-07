@@ -81,3 +81,15 @@
 - **Actions Taken:** Tạo `test-cases/api2_coupon_ai_raw.md` (commit `ceb1785`), `test-cases/api2_coupon_audited.md` (commit `98770df`), `test-cases/api2_coupon_extended.md` (commit `5f8c2b4`), `postman/data/api2_coupon_data.json`, cập nhật `postman/EShop_HW06_Collection.json` và chạy Newman live.
 - **AI Output:** Hoàn tất 42 test cases cho API 2, xuất 2 Newman HTML reports và ghi nhận các lỗi thật của SUT vào `Bug_Report.md`.
 - **Bloom-AI Level & Next Steps:** `G9.3 (Analyse)` & `G9.4 (Collaborate)` — Chuyển sang Phase 3 (API 3: `FR-15 POST /api/products` CRUD).
+
+---
+
+## Entry #07 — Thực hiện Phase 3: Pipeline đầy đủ cho API 3 (`FR-15: POST /api/products` CRUD + `FR-12` RBAC)
+- **AI Tool:** Antigravity (Gemini 4 Neon / Google DeepMind)
+- **Date & Time:** 2026-12-07 15:48:41 (+07:00)
+- **User Prompt:**
+  > triển khai đi
+- **Goal & Plan:** Thực hiện 4 bước + 4 Git commits cho API 3 (`FR-15: POST /api/products` CRUD + `FR-12` RBAC): (1) Generate 36 AI TCs phủ 4 trục; (2) Human Audit gắn nhãn `VALID`/`INVALID`/`INCOMPLETE` (ngăn AI phá seed product #1, sửa RBAC `400 → 403`); (3) Extend thêm 6 TCs tự viết (Double-Delete Idempotency, PUT Validation Parity, Mass Assignment `id: 1`, `\u200B`, Malformed JSON, `text/plain`); (4) Đưa vào Postman Collection + Data file, chạy Newman live trên `http://localhost:3000` và triage bugs.
+- **Actions Taken:** Tạo `test-cases/api3_products_ai_raw.md` (commit `6291d32`), `test-cases/api3_products_audited.md` (commit `5d9a79f`), `test-cases/api3_products_extended.md` (commit `99831df`), `postman/data/api3_products_data.json`, cập nhật `postman/EShop_HW06_Collection.json` và chạy Newman live.
+- **AI Output:** Hoàn tất 42 test cases cho API 3, xuất 2 Newman HTML reports và ghi nhận các lỗi thật của SUT vào `Bug_Report.md`.
+- **Bloom-AI Level & Next Steps:** `G9.3 (Analyse)` & `G9.4 (Collaborate)` — Chuyển sang Phase 4 (Full Suite Execution, GitHub Issues, Screenshots & OpenAPI Audit).

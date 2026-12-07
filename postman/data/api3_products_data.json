@@ -1,0 +1,263 @@
+[
+  {
+    "tcId": "API3-TC01",
+    "title": "Valid product creation with all fields",
+    "category": "Domain - Valid EP",
+    "authMode": "admin",
+    "payload": { "name": "Laptop Dell XPS 15 {{ts}}", "price": 35000000, "description": "Cao cấp", "imageUrl": "https://placehold.co/400x400/png", "category_id": 1 },
+    "expectedStatuses": [200, 201],
+    "expectSuccessSchema": true
+  },
+  {
+    "tcId": "API3-TC02",
+    "title": "Valid Vietnamese Unicode product name",
+    "category": "Domain - Valid Unicode",
+    "authMode": "admin",
+    "payload": { "name": "Tai nghe chống ồn không dây {{ts}}", "price": 2500000, "description": "Âm thanh Hi-Res", "imageUrl": "", "category_id": 1 },
+    "expectedStatuses": [200, 201],
+    "expectSuccessSchema": true
+  },
+  {
+    "tcId": "API3-TC03",
+    "title": "Product name minimum boundary (1 char)",
+    "category": "Domain - BVA Min",
+    "authMode": "admin",
+    "payload": { "name": "X", "price": 10000, "description": "", "imageUrl": "", "category_id": 1 },
+    "expectedStatuses": [200, 201],
+    "expectSuccessSchema": true
+  },
+  {
+    "tcId": "API3-TC04",
+    "title": "Product name exact max boundary (255 chars)",
+    "category": "Domain - BVA Max (255)",
+    "authMode": "admin",
+    "payload": { "name": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP", "price": 100000, "description": "Max 255", "imageUrl": "", "category_id": 1 },
+    "expectedStatuses": [200, 201],
+    "expectSuccessSchema": true
+  },
+  {
+    "tcId": "API3-TC05",
+    "title": "Product name over max boundary (256 chars) rejected",
+    "category": "Domain - BVA Max+1 (256)",
+    "authMode": "admin",
+    "payload": { "name": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ", "price": 100000, "description": "Over 255", "imageUrl": "", "category_id": 1 },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API3-TC06",
+    "title": "Empty product name rejected",
+    "category": "Domain - Invalid Empty",
+    "authMode": "admin",
+    "payload": { "name": "", "price": 100000, "description": "Empty", "imageUrl": "", "category_id": 1 },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API3-TC07",
+    "title": "Whitespace-only product name rejected",
+    "category": "Domain - Invalid Whitespace",
+    "authMode": "admin",
+    "payload": { "name": "   ", "price": 100000, "description": "WS", "imageUrl": "", "category_id": 1 },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API3-TC08",
+    "title": "Missing product name field rejected",
+    "category": "Domain - Missing Required",
+    "authMode": "admin",
+    "payload": { "price": 100000, "description": "No name", "imageUrl": "", "category_id": 1 },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API3-TC09",
+    "title": "Minimum positive price boundary (price = 1)",
+    "category": "Domain - BVA Min Valid",
+    "authMode": "admin",
+    "payload": { "name": "SP Gia 1d {{ts}}", "price": 1, "description": "Min price", "imageUrl": "", "category_id": 1 },
+    "expectedStatuses": [200, 201],
+    "expectSuccessSchema": true
+  },
+  {
+    "tcId": "API3-TC10",
+    "title": "Zero price (price = 0) rejected (FR-15 price > 0)",
+    "category": "Domain - BVA Zero",
+    "authMode": "admin",
+    "payload": { "name": "SP Gia 0d {{ts}}", "price": 0, "description": "Zero", "imageUrl": "", "category_id": 1 },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API3-TC11",
+    "title": "Negative price (-50000) rejected",
+    "category": "Domain - Invalid Negative",
+    "authMode": "admin",
+    "payload": { "name": "SP Gia Am {{ts}}", "price": -50000, "description": "Neg", "imageUrl": "", "category_id": 1 },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API3-TC12",
+    "title": "Missing price field rejected",
+    "category": "Domain - Missing Required",
+    "authMode": "admin",
+    "payload": { "name": "SP Thieu Gia {{ts}}", "description": "No price", "imageUrl": "", "category_id": 1 },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API3-TC13",
+    "title": "Non-numeric string price ('mot tram') rejected",
+    "category": "Domain - Invalid Type",
+    "authMode": "admin",
+    "payload": { "name": "SP Sai Kieu Gia {{ts}}", "price": "mot tram", "description": "", "imageUrl": "", "category_id": 1 },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API3-TC14",
+    "title": "Null price rejected",
+    "category": "Domain - Invalid Null",
+    "authMode": "admin",
+    "payload": { "name": "SP Null Gia {{ts}}", "price": null, "description": "", "imageUrl": "", "category_id": 1 },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API3-TC15",
+    "title": "Large price boundary (999,999,999 VND)",
+    "category": "Domain - BVA Large",
+    "authMode": "admin",
+    "payload": { "name": "SP Cao Cap {{ts}}", "price": 999999999, "description": "Luxury", "imageUrl": "", "category_id": 1 },
+    "expectedStatuses": [200, 201],
+    "expectSuccessSchema": true
+  },
+  {
+    "tcId": "API3-TC16",
+    "title": "Non-existent category_id (999999) rejected (FR-15)",
+    "category": "Domain - Invalid FK",
+    "authMode": "admin",
+    "payload": { "name": "SP Sai DM {{ts}}", "price": 100000, "description": "", "imageUrl": "", "category_id": 999999 },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API3-TC17",
+    "title": "Missing category_id rejected (FR-15)",
+    "category": "Domain - Missing Required",
+    "authMode": "admin",
+    "payload": { "name": "SP Thieu DM {{ts}}", "price": 100000, "description": "", "imageUrl": "" },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API3-TC18",
+    "title": "Optional fields (description, imageUrl) omitted",
+    "category": "Domain - Optional Omitted",
+    "authMode": "admin",
+    "payload": { "name": "SP Toi Gian {{ts}}", "price": 50000, "category_id": 1 },
+    "expectedStatuses": [200, 201],
+    "expectSuccessSchema": true
+  },
+  {
+    "tcId": "API3-TC24",
+    "title": "Missing Authorization header rejected with 401 (SEC-02 / API2:2023)",
+    "category": "Security - API2:2023 AuthN",
+    "authMode": "none",
+    "payload": { "name": "No Auth Prod {{ts}}", "price": 100000, "category_id": 1 },
+    "expectedStatuses": [401],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API3-TC25",
+    "title": "Invalid JWT token rejected with 401 (SEC-02 / API2:2023)",
+    "category": "Security - API2:2023 AuthN",
+    "authMode": "invalid",
+    "payload": { "name": "Fake Auth Prod {{ts}}", "price": 100000, "category_id": 1 },
+    "expectedStatuses": [401, 403],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API3-TC26",
+    "title": "RBAC/BFLA: Regular user calling POST /api/products rejected with 403 (SEC-03 / API5:2023)",
+    "category": "Security - API5:2023 RBAC",
+    "authMode": "user",
+    "payload": { "name": "User Hack Prod {{ts}}", "price": 100000, "category_id": 1 },
+    "expectedStatuses": [403],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API3-TC29",
+    "title": "SQL Injection in product name handled safely without 500 (SEC-05)",
+    "category": "Security - SEC-05 SQLi",
+    "authMode": "admin",
+    "payload": { "name": "Test'); DROP TABLE products;-- {{ts}}", "price": 10000, "category_id": 1 },
+    "expectedStatuses": [200, 201, 400],
+    "expectErrorSchema": false
+  },
+  {
+    "tcId": "API3-TC30",
+    "title": "Stored XSS payload in name/description rejected (SEC-04)",
+    "category": "Security - SEC-04 XSS",
+    "authMode": "admin",
+    "payload": { "name": "<script>alert('xss')</script>", "price": 10000, "description": "<img src=x onerror=alert(1)>", "category_id": 1 },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API3-TC31",
+    "title": "Dangerous javascript: URI in imageUrl rejected (API7:2023)",
+    "category": "Security - API7:2023 SSRF/XSS",
+    "authMode": "admin",
+    "payload": { "name": "URI Hack {{ts}}", "price": 10000, "imageUrl": "javascript:alert(1)", "category_id": 1 },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API3-TC32",
+    "title": "Success response strictly matches JSON Schema contract",
+    "category": "Schema - Create Contract",
+    "authMode": "admin",
+    "payload": { "name": "Schema Prod {{ts}}", "price": 150000, "category_id": 1 },
+    "expectedStatuses": [200, 201],
+    "expectSuccessSchema": true
+  },
+  {
+    "tcId": "API3-TC34",
+    "title": "Response header includes Content-Type application/json",
+    "category": "Contract - Headers",
+    "authMode": "admin",
+    "payload": { "name": "Header Prod {{ts}}", "price": 150000, "category_id": 1 },
+    "expectedStatuses": [200, 201],
+    "expectSuccessSchema": true
+  },
+  {
+    "tcId": "API3-TC35",
+    "title": "Empty JSON object body rejected cleanly with 400",
+    "category": "Schema - Empty Object",
+    "authMode": "admin",
+    "payload": {},
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API3-TC36",
+    "title": "Response latency within NFR target (< 2000ms)",
+    "category": "NFR - Performance Latency",
+    "authMode": "admin",
+    "payload": { "name": "Perf Prod {{ts}}", "price": 150000, "category_id": 1 },
+    "expectedStatuses": [200, 201],
+    "expectSuccessSchema": true
+  },
+  {
+    "tcId": "API3-EXT-04",
+    "title": "Zero-width space Unicode product name rejected (Human Extended)",
+    "category": "Extended - Unicode Edge",
+    "authMode": "admin",
+    "payload": { "name": "\u200B\u200B\u200B", "price": 100000, "category_id": 1 },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  }
+]

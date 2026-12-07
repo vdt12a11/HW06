@@ -1583,6 +1583,853 @@
           }
         }
       ]
+    },
+    {
+      "name": "API 3 - FR-15 Admin Products (Data-Driven)",
+      "description": "Data-driven test suite for POST /api/products (29 test cases from api3_products_data.json) with dynamic Admin/User auth injection and auto-cleanup.",
+      "item": [
+        {
+          "name": "POST /api/products [Data-Driven]",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const baseUrl = pm.environment.get('baseUrl') || 'http://localhost:3000';",
+                  "const authMode = pm.iterationData.get('authMode') || 'admin';",
+                  "const ts = Date.now() + '_' + Math.floor(Math.random() * 100000);",
+                  "let rawPayload = pm.iterationData.get('payload') || { name: 'Default Prod ' + ts, price: 100000, category_id: 1 };",
+                  "pm.variables.set('productBody', JSON.stringify(rawPayload).replace(/\\{\\{ts\\}\\}/g, ts));",
+                  "",
+                  "function setAuthHeader(tok) {",
+                  "  if (authMode === 'none') {",
+                  "    pm.request.headers.remove('Authorization');",
+                  "  } else if (authMode === 'invalid') {",
+                  "    pm.request.headers.upsert({ key: 'Authorization', value: 'Bearer fake.jwt.signature' });",
+                  "  } else if (tok) {",
+                  "    pm.request.headers.upsert({ key: 'Authorization', value: 'Bearer ' + tok });",
+                  "  }",
+                  "}",
+                  "",
+                  "if (authMode === 'admin') {",
+                  "  const cached = pm.environment.get('adminToken');",
+                  "  if (cached) {",
+                  "    setAuthHeader(cached);",
+                  "  } else {",
+                  "    pm.sendRequest({",
+                  "      url: baseUrl + '/api/login', method: 'POST',",
+                  "      header: { 'Content-Type': 'application/json', 'X-Student-Id': '23120397' },",
+                  "      body: { mode: 'raw', raw: JSON.stringify({ email: pm.environment.get('adminEmail'), password: pm.environment.get('adminPassword') }) }",
+                  "    }, function (e, r) {",
+                  "      const t = (r && r.json) ? r.json().token : '';",
+                  "      pm.environment.set('adminToken', t);",
+                  "      setAuthHeader(t);",
+                  "    });",
+                  "  }",
+                  "} else if (authMode === 'user') {",
+                  "  const cachedU = pm.environment.get('userToken');",
+                  "  if (cachedU) {",
+                  "    setAuthHeader(cachedU);",
+                  "  } else {",
+                  "    pm.sendRequest({",
+                  "      url: baseUrl + '/api/login', method: 'POST',",
+                  "      header: { 'Content-Type': 'application/json', 'X-Student-Id': '23120397' },",
+                  "      body: { mode: 'raw', raw: JSON.stringify({ email: pm.environment.get('userEmail'), password: pm.environment.get('userPassword') }) }",
+                  "    }, function (e, r) {",
+                  "      const t = (r && r.json) ? r.json().token : '';",
+                  "      pm.environment.set('userToken', t);",
+                  "      setAuthHeader(t);",
+                  "    });",
+                  "  }",
+                  "} else {",
+                  "  setAuthHeader('');",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const tcId = pm.iterationData.get('tcId') || 'API3-DEFAULT';",
+                  "const title = pm.iterationData.get('title') || 'Default Product Create Check';",
+                  "const expectedStatuses = pm.iterationData.get('expectedStatuses') || [200, 201];",
+                  "const expectSuccessSchema = pm.iterationData.get('expectSuccessSchema') === true;",
+                  "const expectErrorSchema = pm.iterationData.get('expectErrorSchema') === true;",
+                  "",
+                  "// Layer 1: Status Code",
+                  "pm.test(`[${tcId}] Status code matches spec (${expectedStatuses.join('/')}) - ${title}`, function () {",
+                  "  pm.expect(expectedStatuses).to.include(pm.response.code);",
+                  "});",
+                  "",
+                  "// Layer 4: Headers",
+                  "pm.test(`[${tcId}] Header Content-Type is application/json & X-Student-Id sent`, function () {",
+                  "  pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "  pm.expect(pm.request.headers.get('X-Student-Id')).to.eql('23120397');",
+                  "});",
+                  "",
+                  "// Layer 5: Latency NFR (< 2000ms)",
+                  "pm.test(`[${tcId}] Response time < 2000ms (NFR Performance)`, function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "",
+                  "const Ajv = require('ajv');",
+                  "const ajv = new Ajv({ allErrors: true });",
+                  "let jsonData = {};",
+                  "try { jsonData = pm.response.json(); } catch (e) { jsonData = {}; }",
+                  "",
+                  "// Layer 2 & 3: JSON Schema",
+                  "if (expectSuccessSchema) {",
+                  "  const successSchema = {",
+                  "    type: 'object',",
+                  "    required: ['id'],",
+                  "    properties: {",
+                  "      id: { type: 'integer', minimum: 1 }",
+                  "    }",
+                  "  };",
+                  "  pm.test(`[${tcId}] Success JSON Schema has integer id >= 1`, function () {",
+                  "    const valid = ajv.validate(successSchema, jsonData);",
+                  "    pm.expect(valid, JSON.stringify(ajv.errors)).to.be.true;",
+                  "  });",
+                  "}",
+                  "",
+                  "if (expectErrorSchema) {",
+                  "  pm.test(`[${tcId}] Error response contains error/message without stack trace`, function () {",
+                  "    const hasErr = typeof jsonData.error === 'string' || typeof jsonData.message === 'string';",
+                  "    pm.expect(hasErr, 'Expected error or message string').to.be.true;",
+                  "    pm.expect(JSON.stringify(jsonData)).to.not.include('node_modules');",
+                  "    pm.expect(jsonData).to.not.have.property('stack');",
+                  "  });",
+                  "}",
+                  "",
+                  "// Auto-cleanup created product so DB stays clean",
+                  "if ((pm.response.code === 200 || pm.response.code === 201) && jsonData && jsonData.id) {",
+                  "  const baseUrl = pm.environment.get('baseUrl') || 'http://localhost:3000';",
+                  "  const adminTok = pm.environment.get('adminToken');",
+                  "  if (adminTok) {",
+                  "    pm.sendRequest({",
+                  "      url: baseUrl + '/api/products/' + jsonData.id, method: 'DELETE',",
+                  "      header: { 'Authorization': 'Bearer ' + adminTok, 'X-Student-Id': '23120397' }",
+                  "    }, function () {});",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{productBody}}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "API 3 - FR-15 Admin Products (State & RBAC)",
+      "description": "Full CRUD lifecycle, sibling isolation (FR-15), RBAC PUT/DELETE (FR-12 / SEC-03), Double-Delete Idempotency, PUT validation parity, Mass Assignment id override, and protocol tests (13 TCs).",
+      "item": [
+        {
+          "name": "[API3-Setup] Login Admin & Regular User + Snapshot Seed Product #1",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const baseUrl = pm.environment.get('baseUrl') || 'http://localhost:3000';",
+                  "pm.sendRequest({",
+                  "  url: baseUrl + '/api/login', method: 'POST',",
+                  "  header: { 'Content-Type': 'application/json', 'X-Student-Id': '23120397' },",
+                  "  body: { mode: 'raw', raw: JSON.stringify({ email: pm.environment.get('userEmail'), password: pm.environment.get('userPassword') }) }",
+                  "}, function (e, r) {",
+                  "  if (r && r.json) pm.environment.set('userToken', r.json().token);",
+                  "});",
+                  "pm.sendRequest({",
+                  "  url: baseUrl + '/api/products/1', method: 'GET',",
+                  "  header: { 'X-Student-Id': '23120397' }",
+                  "}, function (e, r) {",
+                  "  if (r && r.json) {",
+                  "    pm.collectionVariables.set('seedProd1Name', r.json().name);",
+                  "    pm.collectionVariables.set('seedProd1Price', r.json().price);",
+                  "  }",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[API3-Setup] Admin login succeeds', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.environment.set('adminToken', pm.response.json().token);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{adminEmail}}\",\"password\":\"{{adminPassword}}\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "[API3-TC19] Step 1: Create disposable product for CRUD lifecycle",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('crudProdName', 'HW06 CRUD Test ' + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[API3-TC19] POST /api/products creates product (200/201)', function () {",
+                  "  pm.expect([200, 201]).to.include(pm.response.code);",
+                  "  const d = pm.response.json();",
+                  "  pm.expect(d.id).to.be.a('number').and.above(0);",
+                  "  pm.environment.set('createdProductId', d.id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"{{crudProdName}}\",\"price\":250000,\"description\":\"Initial desc\",\"imageUrl\":\"https://placehold.co/400x400/png\",\"category_id\":1}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            }
+          }
+        },
+        {
+          "name": "[API3-TC19 & TC33] Step 2: GET /api/products/:id verifies Side-Effect & Detail Schema",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[API3-TC19] Created product persisted with exact name & price', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const d = pm.response.json();",
+                  "  pm.expect(d.name).to.eql(pm.collectionVariables.get('crudProdName'));",
+                  "  pm.expect(d.price).to.eql(250000);",
+                  "});",
+                  "pm.test('[API3-TC33] Product detail matches JSON Schema (ajv)', function () {",
+                  "  const Ajv = require('ajv');",
+                  "  const ajv = new Ajv();",
+                  "  const schema = { type: 'object', required: ['id','name','price','category_id'], properties: { id: {type:'integer'}, name: {type:'string'}, price: {type:'number'}, category_id: {type:'integer'} } };",
+                  "  pm.expect(ajv.validate(schema, pm.response.json()), JSON.stringify(ajv.errors)).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{createdProductId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{createdProductId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "[API3-TC20] Step 1: PUT /api/products/:id updates target product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[API3-TC20] PUT /api/products/:id succeeds (200)', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"{{crudProdName}} UPDATED\",\"price\":350000,\"description\":\"Updated desc\",\"imageUrl\":\"https://placehold.co/400x400/png\",\"category_id\":1}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{createdProductId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{createdProductId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "[API3-TC20] Step 2: Verify sibling seed product #1 is UNCHANGED (FR-15 Isolation)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[API3-TC20] Sibling product #1 remains untouched after PUT (FR-15)', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const d = pm.response.json();",
+                  "  pm.expect(d.name).to.eql(pm.collectionVariables.get('seedProd1Name'));",
+                  "  pm.expect(d.price).to.eql(pm.collectionVariables.get('seedProd1Price'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/products/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "[API3-EXT-02] PUT /api/products/:id with invalid price (-999) & empty name rejected (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[API3-EXT-02] PUT validation parity rejects empty name & negative price (400)', function () {",
+                  "  pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"\",\"price\":-999,\"description\":\"\",\"imageUrl\":\"\",\"category_id\":1}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{createdProductId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{createdProductId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "[API3-TC27] RBAC/BFLA: Regular user calling PUT /api/products/:id rejected (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[API3-TC27] Regular user PUT /api/products/:id returns 403 Forbidden (SEC-03 / API5:2023)', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Hacked By User\",\"price\":1,\"description\":\"\",\"imageUrl\":\"\",\"category_id\":1}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{createdProductId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{createdProductId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "[API3-TC28] RBAC/BFLA: Regular user calling DELETE /api/products/:id rejected (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[API3-TC28] Regular user DELETE /api/products/:id returns 403 Forbidden (SEC-03 / API5:2023)', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{createdProductId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{createdProductId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "[API3-TC21] Step 1: Admin deletes disposable product (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[API3-TC21] Admin DELETE /api/products/:id succeeds (200)', function () {",
+                  "  pm.expect([200, 204]).to.include(pm.response.code);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{createdProductId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{createdProductId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "[API3-TC21] Step 2: GET deleted product returns 404 Not Found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[API3-TC21] GET deleted product returns 404 Not Found', function () {",
+                  "  pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{createdProductId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{createdProductId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "[API3-EXT-01] Double-Delete Idempotency: 2nd DELETE on same ID returns 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[API3-EXT-01] Double-DELETE returns 404 Not Found (not 200 or 500)', function () {",
+                  "  pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{createdProductId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{createdProductId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "[API3-TC22] PUT non-existent product ID 999999 returns 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[API3-TC22] PUT non-existent ID returns 404', function () {",
+                  "  pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Ghost\",\"price\":10000,\"category_id\":1}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products/999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "999999"
+              ]
+            }
+          }
+        },
+        {
+          "name": "[API3-TC23] DELETE non-existent product ID 999999 returns 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[API3-TC23] DELETE non-existent ID returns 404', function () {",
+                  "  pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "999999"
+              ]
+            }
+          }
+        },
+        {
+          "name": "[API3-EXT-03] Mass Assignment id=1 override must NOT overwrite seed product #1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[API3-EXT-03] POST with id=1 does not overwrite id=1', function () {",
+                  "  if (pm.response.code === 200 || pm.response.code === 201) {",
+                  "    const newId = pm.response.json().id;",
+                  "    pm.expect(newId).to.not.eql(1);",
+                  "    // Cleanup newly created record",
+                  "    const baseUrl = pm.environment.get('baseUrl') || 'http://localhost:3000';",
+                  "    pm.sendRequest({ url: baseUrl + '/api/products/' + newId, method: 'DELETE', header: { 'Authorization': 'Bearer ' + pm.environment.get('adminToken'), 'X-Student-Id': '23120397' } }, function(){});",
+                  "  } else {",
+                  "    pm.expect([400, 409]).to.include(pm.response.code);",
+                  "  }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\":1,\"name\":\"Hijack Attempt\",\"price\":1000,\"category_id\":1}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            }
+          }
+        },
+        {
+          "name": "[API3-EXT-05] Malformed JSON body must return 400 without stack trace",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[API3-EXT-05] Malformed JSON returns 400 & no node_modules stack trace', function () {",
+                  "  pm.response.to.have.status(400);",
+                  "  pm.expect(pm.response.text()).to.not.include('node_modules');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Broken\", \"price\": "
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            }
+          }
+        },
+        {
+          "name": "[API3-EXT-06] Unsupported Content-Type text/plain rejected cleanly",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('[API3-EXT-06] text/plain Content-Type returns 400/415 (never 500)', function () {",
+                  "  pm.expect([400, 415]).to.include(pm.response.code);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/plain"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Plain\",\"price\":10000,\"category_id\":1}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }

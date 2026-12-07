@@ -102,3 +102,43 @@
 - **Test Cases phát hiện:** `API2-EXT-04`, `API2-EXT-05`
 - **Expected Result:** JSON error chuẩn `400`/`415`, không lộ `node_modules`, không crash `500`.
 - **Actual Result:** Trả trang HTML chứa `node_modules` (`EXT-04`) và crash **`500 Internal Server Error`** (`EXT-05`).
+
+---
+
+## API 3 — `FR-15: POST /api/products` CRUD & `FR-12` RBAC (6 Genuine Bugs)
+
+### `BUG-API3-01` — Thiếu hoàn toàn xác thực JWT và kiểm soát quyền Admin (`RBAC`) trên CRUD `/api/products`
+- **Severity:** Critical | **Priority:** P1 | **Loại lỗi:** Security (`FR-12`, `SEC-02`, `SEC-03`, `OWASP API2:2023 & API5:2023 BFLA`)
+- **Test Cases phát hiện:** `API3-TC24` (không JWT), `API3-TC25` (JWT giả), `API3-TC26` (user thường `POST`), `API3-TC27` (user thường `PUT`), `API3-TC28` (user thường `DELETE`)
+- **Expected Result (`FR-12`, `SEC-02`, `SEC-03`):** Thiếu/sai JWT trả **`401 Unauthorized`**; user thường (`role = 'user'`) gọi `POST/PUT/DELETE` trả **`403 Forbidden`**.
+- **Actual Result:** Backend trả **`200 OK`** cho phép người chưa đăng nhập hoặc tài khoản `user` thường tự do thêm, sửa, xóa sản phẩm của hệ thống!
+
+### `BUG-API3-02` — Thiếu kiểm tra dữ liệu đầu vào (`name`, `price > 0`, `category_id`) trên cả `POST` và `PUT /api/products`
+- **Severity:** Critical | **Priority:** P1 | **Loại lỗi:** Functional / Domain Validation (`FR-15`)
+- **Test Cases phát hiện:** `API3-TC05`–`TC08`, `TC10`–`TC14`, `TC16`–`TC17`, `TC35`, `API3-EXT-02` *(PUT Validation Parity)*, `API3-EXT-04` (`\u200B`)
+- **Expected Result (`FR-15`):** Từ chối **`400 Bad Request`** với `name` rỗng/khoảng trắng/`\u200B`/256 ký tự, `price <= 0`/chuỗi/`null`, `category_id` không tồn tại hoặc thiếu trên cả `POST` lẫn `PUT`.
+- **Actual Result:** Cả `POST` lẫn `PUT` đều trả **`200 OK`** và ghi dữ liệu sai vào CSDL.
+
+### `BUG-API3-03` — Chấp nhận lưu trực tiếp Stored XSS (`<script>`) và URI nguy hiểm (`javascript:alert(1)`)
+- **Severity:** High | **Priority:** P1 | **Loại lỗi:** Security (`SEC-04` XSS & `OWASP API7:2023`)
+- **Test Cases phát hiện:** `API3-TC30`, `API3-TC31`
+- **Expected Result:** Từ chối `400 Bad Request` (hoặc lọc bỏ HTML/script & chặn scheme `javascript:`).
+- **Actual Result:** Backend lưu trực tiếp payload độc hại và trả **`200 OK`**.
+
+### `BUG-API3-04` — Trả sai `200 OK` thay vì `404 Not Found` khi `GET`/`PUT`/`DELETE` sản phẩm không tồn tại hoặc đã xóa *(gồm Double-Delete Idempotency `API3-EXT-01`)*
+- **Severity:** High | **Priority:** P2 | **Loại lỗi:** State Transition / REST Error Semantics & Idempotency (Slide 19)
+- **Test Cases phát hiện:** `API3-TC21` (`GET` sau khi xóa), `API3-TC22` (`PUT 999999`), `API3-TC23` (`DELETE 999999`), `API3-EXT-01` *(Double-Delete)*
+- **Expected Result:** Trả về **`404 Not Found`** khi tài nguyên không tồn tại hoặc đã bị xóa.
+- **Actual Result:** Backend trả **`200 OK`** cho cả sản phẩm không tồn tại lẫn xóa lặp 2 lần.
+
+### `BUG-API3-05` — Lộ Stack Trace HTML (`node_modules`) khi gửi JSON sai cú pháp *(AI bỏ sót — phát hiện bởi `API3-EXT-05`)*
+- **Severity:** Medium | **Priority:** P2 | **Loại lỗi:** Security (`OWASP API8:2023`) & NFR 8
+- **Test Cases phát hiện:** `API3-EXT-05`
+- **Expected Result:** Trả JSON error `400`, không lộ `node_modules`.
+- **Actual Result:** Express trả trang HTML lộ stack trace chứa `node_modules`.
+
+### `BUG-API3-06` — Server crash `500 Internal Server Error` khi nhận `Content-Type: text/plain` *(AI bỏ sót — phát hiện bởi `API3-EXT-06`)*
+- **Severity:** Medium | **Priority:** P2 | **Loại lỗi:** Protocol / Error Handling (NFR 8)
+- **Test Cases phát hiện:** `API3-EXT-06`
+- **Expected Result:** Trả `400`/`415`, không crash `500`.
+- **Actual Result:** Backend trả **`500 Internal Server Error`**.
