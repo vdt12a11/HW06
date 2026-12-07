@@ -105,3 +105,15 @@
 - **Actions Taken:** Chạy Newman full suite trên `http://localhost:3000`, viết `openapi/openapi_audit.md`, hoàn thiện `openapi/eshop_openapi.yaml`, viết `scripts/export-excel.js` + `scripts/execution_status_map.json`, chạy `npm run export:excel`.
 - **AI Output:** Xuất thành công `reports/newman-full-report.html`, `openapi/eshop_openapi.yaml` (audited), và `reports/EShop_HW06_TestCases.xlsx` (108 AI + 18 Extended = 126 TCs; 50 Passed / 76 Failed; 18 Genuine Bugs).
 - **Bloom-AI Level & Next Steps:** `G9.3 (Analyse)` & `G9.4 (Collaborate)` — Chuyển sang Phase 5 (CI/CD GitHub Actions + 2 Sample Commits) và Phase 6 (Agent Skill).
+
+---
+
+## Entry #09 — Thực hiện Phase 5 (CI/CD GitHub Actions) & Phase 6 (Agent Skill — G9.5 Create)
+- **AI Tool:** Antigravity (Gemini 4 Neon / Google DeepMind)
+- **Date & Time:** 2026-12-07 16:03:56 (+07:00)
+- **User Prompt:**
+  > triển khai đi mà phase 5 có cần link github hay gì của tôi ko
+- **Goal & Plan:** Xây dựng pipeline GitHub Actions 5 tầng (`.github/workflows/api-tests.yml`), CI Gate Collection (`EShop_HW06_CI_Gate.json`) và kiểm chứng chạy local 100% PASS; viết `CICD_Report.md`; thiết kế Agent Skill (`agent-skill/generator_pseudocode.py`, `SKILL.md`, `README.md` hướng dẫn tự vẽ sơ đồ).
+- **Actions Taken:** Tạo `.github/workflows/api-tests.yml`, `postman/EShop_HW06_CI_Gate.json`, fix `CI-08` (`Number(d.price)`), chạy Newman CI Gate đạt 13/13 assertions PASS (exit code 0), viết `CICD_Report.md`, `agent-skill/generator_pseudocode.py`, `agent-skill/SKILL.md`, `agent-skill/README.md`, cập nhật `AI_Audit_Report.md`.
+- **AI Output:** Hoàn tất Phase 5 (sẵn sàng push lên GitHub repo public để lấy 2 sample runs Pass/Fail) và Phase 6 (mã giả + reusable Skill + khung hướng dẫn tự vẽ sơ đồ).
+- **Bloom-AI Level & Next Steps:** `G9.5 (Create)` — Push lên GitHub repo public (2 sample commits Pass/Fail), tạo GitHub Issues, sinh viên tự vẽ `architecture_diagram.png`, và hoàn thiện Phase 7 (Main Report, AI Critique, PDF, đóng gói `.zip`).
