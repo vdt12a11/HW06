@@ -1,0 +1,319 @@
+[
+  {
+    "tcId": "API2-TC01",
+    "title": "Valid SAVE10 percent coupon (10% of 500,000)",
+    "category": "Domain - Valid Percent",
+    "authMode": "freshUser",
+    "payload": { "code": "SAVE10", "total_amount": 500000, "user_id": "{{uid}}" },
+    "expectedStatuses": [200],
+    "expectSuccessSchema": true,
+    "expectedDiscount": 50000,
+    "expectedFinal": 450000
+  },
+  {
+    "tcId": "API2-TC02",
+    "title": "Valid BIGBUY fixed coupon (50,000 off 600,000)",
+    "category": "Domain - Valid Fixed",
+    "authMode": "freshUser",
+    "payload": { "code": "BIGBUY", "total_amount": 600000, "user_id": "{{uid}}" },
+    "expectedStatuses": [200],
+    "expectSuccessSchema": true,
+    "expectedDiscount": 50000,
+    "expectedFinal": 550000
+  },
+  {
+    "tcId": "API2-TC03",
+    "title": "Valid VIP100 fixed coupon (100,000 off 400,000)",
+    "category": "Domain - Valid Fixed",
+    "authMode": "freshUser",
+    "payload": { "code": "VIP100", "total_amount": 400000, "user_id": "{{uid}}" },
+    "expectedStatuses": [200],
+    "expectSuccessSchema": true,
+    "expectedDiscount": 100000,
+    "expectedFinal": 300000
+  },
+  {
+    "tcId": "API2-TC04",
+    "title": "SAVE10 exact min_order_amount boundary (300,000 >= 300,000 C3)",
+    "category": "Domain - BVA Exact Min",
+    "authMode": "freshUser",
+    "payload": { "code": "SAVE10", "total_amount": 300000, "user_id": "{{uid}}" },
+    "expectedStatuses": [200],
+    "expectSuccessSchema": true,
+    "expectedDiscount": 30000,
+    "expectedFinal": 270000
+  },
+  {
+    "tcId": "API2-TC05",
+    "title": "SAVE10 below min_order_amount boundary (299,999 < 300,000 C3)",
+    "category": "Domain - BVA Min-1",
+    "authMode": "freshUser",
+    "payload": { "code": "SAVE10", "total_amount": 299999, "user_id": "{{uid}}" },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API2-TC06",
+    "title": "SAVE10 above min_order_amount boundary (300,001)",
+    "category": "Domain - BVA Min+1",
+    "authMode": "freshUser",
+    "payload": { "code": "SAVE10", "total_amount": 300001, "user_id": "{{uid}}" },
+    "expectedStatuses": [200],
+    "expectSuccessSchema": true,
+    "checkMathInvariant": 300001
+  },
+  {
+    "tcId": "API2-TC07",
+    "title": "BIGBUY exact min_order_amount boundary (500,000 >= 500,000 C3)",
+    "category": "Domain - BVA Exact Min",
+    "authMode": "freshUser",
+    "payload": { "code": "BIGBUY", "total_amount": 500000, "user_id": "{{uid}}" },
+    "expectedStatuses": [200],
+    "expectSuccessSchema": true,
+    "expectedDiscount": 50000,
+    "expectedFinal": 450000
+  },
+  {
+    "tcId": "API2-TC08",
+    "title": "BIGBUY below min_order_amount boundary (499,999 < 500,000 C3)",
+    "category": "Domain - BVA Min-1",
+    "authMode": "freshUser",
+    "payload": { "code": "BIGBUY", "total_amount": 499999, "user_id": "{{uid}}" },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API2-TC09",
+    "title": "Non-existent coupon code NOTEXIST99 rejected (C1)",
+    "category": "Domain - Invalid C1",
+    "authMode": "freshUser",
+    "payload": { "code": "NOTEXIST99", "total_amount": 500000, "user_id": "{{uid}}" },
+    "expectedStatuses": [400, 404],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API2-TC10",
+    "title": "Empty coupon code rejected",
+    "category": "Domain - Invalid Empty",
+    "authMode": "freshUser",
+    "payload": { "code": "", "total_amount": 500000, "user_id": "{{uid}}" },
+    "expectedStatuses": [400, 404],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API2-TC11",
+    "title": "Missing coupon code field rejected",
+    "category": "Domain - Missing Required",
+    "authMode": "freshUser",
+    "payload": { "total_amount": 500000, "user_id": "{{uid}}" },
+    "expectedStatuses": [400, 404],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API2-TC12",
+    "title": "Whitespace-only coupon code rejected",
+    "category": "Domain - Invalid Whitespace",
+    "authMode": "freshUser",
+    "payload": { "code": "   ", "total_amount": 500000, "user_id": "{{uid}}" },
+    "expectedStatuses": [400, 404],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API2-TC13",
+    "title": "Lowercase coupon code variant (save10) handled cleanly without 500",
+    "category": "Domain - Case Variant",
+    "authMode": "freshUser",
+    "payload": { "code": "save10", "total_amount": 500000, "user_id": "{{uid}}" },
+    "expectedStatuses": [200, 400, 404],
+    "expectErrorSchema": false
+  },
+  {
+    "tcId": "API2-TC14",
+    "title": "Zero total_amount rejected",
+    "category": "Domain - BVA Zero",
+    "authMode": "freshUser",
+    "payload": { "code": "SAVE10", "total_amount": 0, "user_id": "{{uid}}" },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API2-TC15",
+    "title": "Negative total_amount (-500,000) rejected",
+    "category": "Domain - Invalid Negative",
+    "authMode": "freshUser",
+    "payload": { "code": "SAVE10", "total_amount": -500000, "user_id": "{{uid}}" },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API2-TC16",
+    "title": "Missing total_amount rejected",
+    "category": "Domain - Missing Required",
+    "authMode": "freshUser",
+    "payload": { "code": "SAVE10", "user_id": "{{uid}}" },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API2-TC17",
+    "title": "Non-numeric string total_amount ('abc') rejected without NaN/500",
+    "category": "Domain - Invalid Type",
+    "authMode": "freshUser",
+    "payload": { "code": "SAVE10", "total_amount": "abc", "user_id": "{{uid}}" },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API2-TC18",
+    "title": "Large total_amount (1,000,000,000 VND) calculated accurately",
+    "category": "Domain - BVA Large",
+    "authMode": "freshUser",
+    "payload": { "code": "SAVE10", "total_amount": 1000000000, "user_id": "{{uid}}" },
+    "expectedStatuses": [200],
+    "expectSuccessSchema": true,
+    "expectedDiscount": 100000000,
+    "expectedFinal": 900000000
+  },
+  {
+    "tcId": "API2-TC19",
+    "title": "Expired coupon EXPIRED (2020-01-01) rejected (C2)",
+    "category": "State - Expired C2",
+    "authMode": "freshUser",
+    "payload": { "code": "EXPIRED", "total_amount": 500000, "user_id": "{{uid}}" },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API2-TC23",
+    "title": "Missing user_id in body with valid JWT handled cleanly (200 or 400)",
+    "category": "State - Missing Body UserId",
+    "authMode": "freshUser",
+    "payload": { "code": "SAVE10", "total_amount": 500000 },
+    "expectedStatuses": [200, 400],
+    "expectErrorSchema": false
+  },
+  {
+    "tcId": "API2-TC24",
+    "title": "Missing Authorization header rejected with 401 (C4 / SEC-02 / API2:2023)",
+    "category": "Security - API2:2023 AuthN",
+    "authMode": "none",
+    "payload": { "code": "SAVE10", "total_amount": 500000, "user_id": 2 },
+    "expectedStatuses": [401],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API2-TC25",
+    "title": "Invalid/tampered JWT token rejected with 401 (SEC-02 / API2:2023)",
+    "category": "Security - API2:2023 AuthN",
+    "authMode": "invalid",
+    "payload": { "code": "SAVE10", "total_amount": 500000, "user_id": 2 },
+    "expectedStatuses": [401, 403],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API2-TC27",
+    "title": "SQL Injection in code (' OR '1'='1) rejected (SEC-05)",
+    "category": "Security - SEC-05 SQLi",
+    "authMode": "freshUser",
+    "payload": { "code": "' OR '1'='1", "total_amount": 500000, "user_id": "{{uid}}" },
+    "expectedStatuses": [400, 404],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API2-TC28",
+    "title": "SQL Injection UNION in code rejected (SEC-05)",
+    "category": "Security - SEC-05 SQLi",
+    "authMode": "freshUser",
+    "payload": { "code": "' UNION SELECT 1,'HACK','percent',99,0,'2099-12-31',99,1--", "total_amount": 500000, "user_id": "{{uid}}" },
+    "expectedStatuses": [400, 404],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API2-TC29",
+    "title": "XSS payload in code rejected without unescaped echo (SEC-04)",
+    "category": "Security - SEC-04 XSS",
+    "authMode": "freshUser",
+    "payload": { "code": "<script>alert(1)</script>", "total_amount": 500000, "user_id": "{{uid}}" },
+    "expectedStatuses": [400, 404],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API2-TC30",
+    "title": "Mass Assignment discount_amount/final_amount ignored (API3:2023)",
+    "category": "Security - API3:2023 BOPLA",
+    "authMode": "freshUser",
+    "payload": { "code": "SAVE10", "total_amount": 500000, "user_id": "{{uid}}", "discount_amount": 500000, "final_amount": 0 },
+    "expectedStatuses": [200],
+    "expectSuccessSchema": true,
+    "expectedDiscount": 50000,
+    "expectedFinal": 450000
+  },
+  {
+    "tcId": "API2-TC31",
+    "title": "Type Confusion (object code, array user_id) rejected cleanly",
+    "category": "Security - Type Confusion",
+    "authMode": "freshUser",
+    "payload": { "code": { "$ne": "" }, "total_amount": 500000, "user_id": [1, 2] },
+    "expectedStatuses": [400, 404],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API2-TC32",
+    "title": "Success response strictly matches JSON Schema contract",
+    "category": "Schema - Success Contract",
+    "authMode": "freshUser",
+    "payload": { "code": "SAVE10", "total_amount": 500000, "user_id": "{{uid}}" },
+    "expectedStatuses": [200],
+    "expectSuccessSchema": true,
+    "expectedDiscount": 50000,
+    "expectedFinal": 450000
+  },
+  {
+    "tcId": "API2-TC33",
+    "title": "Error response strictly matches Error Contract Schema",
+    "category": "Schema - Error Contract",
+    "authMode": "freshUser",
+    "payload": { "code": "EXPIRED", "total_amount": 500000, "user_id": "{{uid}}" },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API2-TC34",
+    "title": "Response header includes Content-Type application/json",
+    "category": "Contract - Headers",
+    "authMode": "freshUser",
+    "payload": { "code": "SAVE10", "total_amount": 500000, "user_id": "{{uid}}" },
+    "expectedStatuses": [200],
+    "expectSuccessSchema": true
+  },
+  {
+    "tcId": "API2-TC35",
+    "title": "Empty JSON object body rejected cleanly",
+    "category": "Schema - Empty Object",
+    "authMode": "freshUser",
+    "payload": {},
+    "expectedStatuses": [400, 404],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API2-TC36",
+    "title": "Response latency within NFR target (< 2000ms)",
+    "category": "NFR - Performance Latency",
+    "authMode": "freshUser",
+    "payload": { "code": "BIGBUY", "total_amount": 600000, "user_id": "{{uid}}" },
+    "expectedStatuses": [200],
+    "expectSuccessSchema": true,
+    "expectedDiscount": 50000,
+    "expectedFinal": 550000
+  },
+  {
+    "tcId": "API2-EXT-03",
+    "title": "Floating-point precision math invariant on odd amount (333,333 VND)",
+    "category": "Extended - Math Precision",
+    "authMode": "freshUser",
+    "payload": { "code": "SAVE10", "total_amount": 333333, "user_id": "{{uid}}" },
+    "expectedStatuses": [200],
+    "expectSuccessSchema": true,
+    "checkMathInvariant": 333333
+  }
+]

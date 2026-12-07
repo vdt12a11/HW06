@@ -51,3 +51,54 @@
   1. Gửi `POST http://localhost:3000/api/register` với header `Content-Type: text/plain` và raw body JSON string.
 - **Expected Result:** Trả về `400 Bad Request` hoặc `415 Unsupported Media Type`, tuyệt đối không crash `500`.
 - **Actual Result:** Backend trả về **`500 Internal Server Error`** do không xử lý trường hợp `req.body` là `undefined`.
+
+---
+
+## API 2 — `FR-09: POST /api/apply-coupon` (7 Genuine Bugs)
+
+### `BUG-API2-01` — Sai công thức tính giảm giá theo phần trăm (`percent`), trả về `discount_amount` âm hàng triệu đồng
+- **Severity:** Critical | **Priority:** P1 | **Loại lỗi:** Business Logic / Calculation (`FR-09`)
+- **Test Cases phát hiện:** `API2-TC01`, `TC06`, `TC18`, `TC20`, `TC22`, `TC30`, `TC32`, `TC34`, `API2-EXT-03`, `API2-EXT-06`
+- **Các bước tái hiện:**
+  1. Gửi `POST http://localhost:3000/api/apply-coupon` với `{"code":"SAVE10","total_amount":500000,"user_id":<id>}` (mã `SAVE10` giảm 10%).
+- **Expected Result (`FR-09`):** `discount_amount = 50000`, `final_amount = 450000`.
+- **Actual Result:** Backend trả về **`discount_amount = -4500000`** (và với mã 20% trên đơn `200,000₫` ở `API2-EXT-06`, trả về **`-3800000`**).
+
+### `BUG-API2-02` — Lỗi biên Off-by-one ở điều kiện C3 (`min_order_amount`: dùng `>` thay vì `>=`)
+- **Severity:** High | **Priority:** P1 | **Loại lỗi:** Boundary Logic (`FR-09` Condition C3)
+- **Test Cases phát hiện:** `API2-TC04` (`SAVE10` tại `300,000₫`), `API2-TC07` (`BIGBUY` tại `500,000₫`)
+- **Các bước tái hiện:**
+  1. Gửi `POST /api/apply-coupon` với `code: "SAVE10"`, `total_amount: 300000` (hoặc `code: "BIGBUY"`, `total_amount: 500000`).
+- **Expected Result (`FR-09` C3):** Tổng đơn hàng **`>=`** `min_order_amount` phải hợp lệ (`200 OK`).
+- **Actual Result:** Backend từ chối với **`400 Bad Request`**.
+
+### `BUG-API2-03` — Thiếu kiểm tra xác thực JWT trên `POST /api/apply-coupon` (vi phạm C4 / `SEC-02`)
+- **Severity:** Critical | **Priority:** P1 | **Loại lỗi:** Security (`SEC-02` / `OWASP API2:2023 Broken Authentication`)
+- **Test Cases phát hiện:** `API2-TC24` (không gửi `Authorization`), `API2-TC25` (`Bearer invalid.jwt.signature`)
+- **Expected Result (`FR-09` C4 & `SEC-02`):** Bắt buộc trả về **`401 Unauthorized`**.
+- **Actual Result:** Backend vẫn xử lý thành công và trả về **`200 OK`** dù không có JWT hoặc JWT giả mạo.
+
+### `BUG-API2-04` — Không kiểm soát giới hạn số lần dùng mỗi người (`max_uses_per_user` — vi phạm C5)
+- **Severity:** Critical | **Priority:** P1 | **Loại lỗi:** State Transition / Quota (`FR-09` Condition C5)
+- **Test Cases phát hiện:** `API2-TC20` (`SAVE10` dùng lần 2), `API2-TC21` (`VIP100` dùng lần 3)
+- **Expected Result (`FR-09` C5):** Từ chối với **`400 Bad Request`** khi số lần dùng đạt ngưỡng `max_uses_per_user`.
+- **Actual Result:** Backend tiếp tục trả về **`200 OK`** không giới hạn số lần áp dụng.
+
+### `BUG-API2-05` — Lỗ hổng BOLA / IDOR cho phép mạo danh `user_id` của người dùng khác
+- **Severity:** Critical | **Priority:** P1 | **Loại lỗi:** Security (`OWASP API1:2023 BOLA`)
+- **Test Cases phát hiện:** `API2-TC26` (User A gửi `user_id: 1`), `API2-EXT-02` (User A gửi `user_id` của User C)
+- **Expected Result:** Từ chối **`403 Forbidden`** khi `user_id` trong body khác tài khoản đang đăng nhập trong JWT.
+- **Actual Result:** Backend chấp nhận và trả về **`200 OK`**.
+
+### `BUG-API2-06` — `final_amount` bị âm (`-400,000₫`) khi mã `fixed` vượt quá tổng đơn hàng *(AI bỏ sót — phát hiện bởi Human Extended `API2-EXT-01`)*
+- **Severity:** High | **Priority:** P2 | **Loại lỗi:** Business Logic / Financial Integrity
+- **Test Cases phát hiện:** `API2-EXT-01`
+- **Các bước tái hiện:** Admin tạo mã `fixed` giá trị `500,000₫` (`min_order_amount = 0`), User áp dụng vào đơn `total_amount = 100,000₫`.
+- **Expected Result:** `final_amount` phải được chặn sàn `>= 0`.
+- **Actual Result:** Backend trả về **`final_amount = -400000`**.
+
+### `BUG-API2-07` — Lộ Stack Trace HTML (`node_modules`) khi JSON lỗi cú pháp & Crash `500` với `Content-Type: text/plain` *(AI bỏ sót — phát hiện bởi `API2-EXT-04`, `API2-EXT-05`)*
+- **Severity:** Medium | **Priority:** P2 | **Loại lỗi:** Security (`OWASP API8:2023`) & NFR 8 (Error Handling)
+- **Test Cases phát hiện:** `API2-EXT-04`, `API2-EXT-05`
+- **Expected Result:** JSON error chuẩn `400`/`415`, không lộ `node_modules`, không crash `500`.
+- **Actual Result:** Trả trang HTML chứa `node_modules` (`EXT-04`) và crash **`500 Internal Server Error`** (`EXT-05`).

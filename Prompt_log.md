@@ -69,3 +69,15 @@
 - **Actions Taken:** Tạo `test-cases/api1_register_ai_raw.md` (commit `8cf76f0`), `test-cases/api1_register_audited.md` (commit `29cb865`), `test-cases/api1_register_extended.md` (commit `da8c7e6`), `postman/EShop_HW06_Collection.json`, `postman/data/api1_register_data.json`, và chạy Newman trên `http://localhost:3000`.
 - **AI Output:** Hoàn tất 42 test cases (36 AI audited + 6 Human Extended), xuất Newman HTML reports và phân loại lỗi thực tế của EShop SUT.
 - **Bloom-AI Level & Next Steps:** `G9.3 (Analyse)` & `G9.4 (Collaborate)` — Chuyển sang Phase 2 (API 2: `FR-09 POST /api/apply-coupon`).
+
+---
+
+## Entry #06 — Thực hiện Phase 2: Pipeline đầy đủ cho API 2 (`FR-09: POST /api/apply-coupon`)
+- **AI Tool:** Antigravity (Gemini 4 Neon / Google DeepMind)
+- **Date & Time:** 2026-12-07 15:29:44 (+07:00)
+- **User Prompt:**
+  > bắt đầu đi
+- **Goal & Plan:** Thực hiện 4 bước + 4 Git commits cho API 2 (`FR-09: POST /api/apply-coupon`): (1) Generate 36 AI TCs phủ 5 điều kiện C1–C5 và 4 trục; (2) Human Audit gắn nhãn `VALID`/`INVALID`/`INCOMPLETE` và khử Ordering flake (`user_id` động qua `pm.sendRequest`); (3) Extend thêm 6 TCs tự viết (Fixed > Total, BOLA Quota Theft, Math Precision, Malformed JSON, `text/plain`, Dynamic Coupon Lifecycle); (4) Đưa vào Postman Collection + Data file, chạy Newman thật trên `http://localhost:3000` và triage bugs.
+- **Actions Taken:** Tạo `test-cases/api2_coupon_ai_raw.md` (commit `ceb1785`), `test-cases/api2_coupon_audited.md` (commit `98770df`), `test-cases/api2_coupon_extended.md` (commit `5f8c2b4`), `postman/data/api2_coupon_data.json`, cập nhật `postman/EShop_HW06_Collection.json` và chạy Newman live.
+- **AI Output:** Hoàn tất 42 test cases cho API 2, xuất 2 Newman HTML reports và ghi nhận các lỗi thật của SUT vào `Bug_Report.md`.
+- **Bloom-AI Level & Next Steps:** `G9.3 (Analyse)` & `G9.4 (Collaborate)` — Chuyển sang Phase 3 (API 3: `FR-15 POST /api/products` CRUD).
