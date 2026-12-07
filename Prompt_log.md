@@ -93,3 +93,15 @@
 - **Actions Taken:** Tạo `test-cases/api3_products_ai_raw.md` (commit `6291d32`), `test-cases/api3_products_audited.md` (commit `5d9a79f`), `test-cases/api3_products_extended.md` (commit `99831df`), `postman/data/api3_products_data.json`, cập nhật `postman/EShop_HW06_Collection.json` và chạy Newman live.
 - **AI Output:** Hoàn tất 42 test cases cho API 3, xuất 2 Newman HTML reports và ghi nhận các lỗi thật của SUT vào `Bug_Report.md`.
 - **Bloom-AI Level & Next Steps:** `G9.3 (Analyse)` & `G9.4 (Collaborate)` — Chuyển sang Phase 4 (Full Suite Execution, GitHub Issues, Screenshots & OpenAPI Audit).
+
+---
+
+## Entry #08 — Thực hiện Phase 4: Full Suite Newman, Audit OpenAPI 3.0.3 & Xuất Excel 126 Test Cases
+- **AI Tool:** Antigravity (Gemini 4 Neon / Google DeepMind)
+- **Date & Time:** 2026-12-07 15:56:06 (+07:00)
+- **User Prompt:**
+  > triển khai đi
+- **Goal & Plan:** Chạy toàn bộ Postman Collection (`npm test`) xuất `reports/newman-full-report.html`; kiểm toán và hoàn thiện `openapi/eshop_openapi.yaml` kèm `openapi/openapi_audit.md`; tạo script xuất Excel 4 sheets (`reports/EShop_HW06_TestCases.xlsx`) khớp 100% số liệu 126 TCs.
+- **Actions Taken:** Chạy Newman full suite trên `http://localhost:3000`, viết `openapi/openapi_audit.md`, hoàn thiện `openapi/eshop_openapi.yaml`, viết `scripts/export-excel.js` + `scripts/execution_status_map.json`, chạy `npm run export:excel`.
+- **AI Output:** Xuất thành công `reports/newman-full-report.html`, `openapi/eshop_openapi.yaml` (audited), và `reports/EShop_HW06_TestCases.xlsx` (108 AI + 18 Extended = 126 TCs; 50 Passed / 76 Failed; 18 Genuine Bugs).
+- **Bloom-AI Level & Next Steps:** `G9.3 (Analyse)` & `G9.4 (Collaborate)` — Chuyển sang Phase 5 (CI/CD GitHub Actions + 2 Sample Commits) và Phase 6 (Agent Skill).

@@ -1,0 +1,388 @@
+openapi: 3.0.3
+info:
+  title: EShop SUT Backend API
+  version: 2.0.0
+  description: >
+    OpenAPI 3.0.3 specification derived from EShop api_specification.md & README.md
+    for HW06 API Testing (Contract Testing & AI-Driven Test Generator input).
+    Audited by VAN DUC TUAN (23120397).
+servers:
+  - url: http://localhost:3000
+    description: Local EShop SUT server
+components:
+  parameters:
+    XStudentIdHeader:
+      name: X-Student-Id
+      in: header
+      required: true
+      description: Mandatory HW06 student attribution header
+      schema:
+        type: string
+        example: '23120397'
+    XCorrelationIdHeader:
+      name: X-Correlation-ID
+      in: header
+      required: false
+      description: Request correlation ID for structured audit logging (NFR 7)
+      schema:
+        type: string
+        example: hw06-23120397-1796632029593
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    RegisterRequest:
+      type: object
+      required: [name, email, password]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+          example: Nguyen Van A
+        email:
+          type: string
+          format: email
+          example: test@domain.com
+        password:
+          type: string
+          minLength: 8
+          description: Strong password (upper, lower, digit, special @$!%*?&)
+          example: Password123!
+    RegisterResponse:
+      type: object
+      required: [message, id]
+      properties:
+        message:
+          type: string
+          example: User registered successfully
+        id:
+          type: integer
+          minimum: 1
+          example: 1
+    ApplyCouponRequest:
+      type: object
+      required: [code, total_amount]
+      properties:
+        code:
+          type: string
+          minLength: 1
+          example: SAVE10
+        total_amount:
+          type: number
+          minimum: 1
+          example: 500000
+        user_id:
+          type: integer
+          minimum: 1
+          description: Optional in body; server should enforce authenticated JWT user id (API1:2023)
+          example: 1
+    ApplyCouponResponse:
+      type: object
+      required: [discount_amount, final_amount]
+      properties:
+        discount_amount:
+          type: number
+          minimum: 0
+          example: 50000
+        final_amount:
+          type: number
+          minimum: 0
+          example: 450000
+    ProductInput:
+      type: object
+      required: [name, price, category_id]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+          example: iPhone 16 Pro
+        price:
+          type: number
+          exclusiveMinimum: 0
+          example: 25000000
+        description:
+          type: string
+          example: Flagship smartphone
+        imageUrl:
+          type: string
+          format: uri
+          example: https://placehold.co/400x400/png
+        category_id:
+          type: integer
+          minimum: 1
+          example: 1
+    Product:
+      allOf:
+        - $ref: '#/components/schemas/ProductInput'
+        - type: object
+          required: [id]
+          properties:
+            id:
+              type: integer
+              minimum: 1
+    ErrorResponse:
+      type: object
+      description: Standardized error body; MUST NOT leak stack trace or internal paths (API8:2023)
+      additionalProperties: false
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+paths:
+  /api/register:
+    post:
+      summary: FR-01 Account Registration
+      tags: [Pool A - Authentication]
+      parameters:
+        - $ref: '#/components/parameters/XStudentIdHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '200':
+          description: User registered successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegisterResponse'
+        '400':
+          description: Invalid input or duplicate email
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Duplicate email conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/apply-coupon:
+    post:
+      summary: FR-09 Apply Discount Coupon (C1-C5)
+      tags: [Pool B - Coupons]
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/XStudentIdHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApplyCouponRequest'
+      responses:
+        '200':
+          description: Coupon applied successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplyCouponResponse'
+        '400':
+          description: Coupon invalid, expired, below min order, or usage limit reached
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Missing or invalid JWT token (C4 / SEC-02)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden / BOLA user_id mismatch (API1:2023)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Coupon code not found (C1)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/products:
+    get:
+      summary: FR-05 List or search products
+      tags: [Pool A/C - Products]
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Product list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'
+    post:
+      summary: FR-15 Admin Create Product (RBAC FR-12 / SEC-03)
+      tags: [Pool C - Admin Products]
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/XStudentIdHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductInput'
+      responses:
+        '200':
+          description: Product created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: { type: integer }
+                  message: { type: string }
+        '201':
+          description: Product created
+        '400':
+          description: Validation error (name > 255, price <= 0, invalid category_id)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized (missing/invalid JWT)
+        '403':
+          description: Forbidden (non-admin role — SEC-03 / API5:2023)
+  /api/products/{id}:
+    get:
+      summary: FR-06 Get Product Detail
+      tags: [Pool C - Admin Products]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Product detail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '404':
+          description: Product not found
+    put:
+      summary: FR-15 Admin Update Product
+      tags: [Pool C - Admin Products]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductInput'
+      responses:
+        '200':
+          description: Product updated
+        '400':
+          description: Validation error
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden (non-admin)
+        '404':
+          description: Product not found
+    delete:
+      summary: FR-15 Admin Delete Product
+      tags: [Pool C - Admin Products]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Product deleted
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden (non-admin)
+        '404':
+          description: Product not found
+  /api/login:
+    post:
+      summary: FR-02 User/Admin Login (Side-Effect Verification)
+      tags: [Supporting - Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string }
+      responses:
+        '200':
+          description: JWT token and user profile
+        '401':
+          description: Invalid credentials
+  /api/users/me:
+    get:
+      summary: FR-04 Get Current User Profile (SEC-01 Verification — must NOT leak password)
+      tags: [Supporting - Auth]
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Current user profile without password field
+        '401':
+          description: Unauthorized
+  /api/admin/coupons:
+    post:
+      summary: FR-17 Admin Create Coupon (Lifecycle Verification)
+      tags: [Supporting - Admin Coupons]
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Coupon created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+  /api/admin/coupons/{id}:
+    delete:
+      summary: FR-17 Admin Delete Coupon (Lifecycle Verification)
+      tags: [Supporting - Admin Coupons]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Coupon deleted
+        '404':
+          description: Coupon not found
