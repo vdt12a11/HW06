@@ -260,6 +260,34 @@
         "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
         "url": { "raw": "{{baseUrl}}/api/products/{{ciProductId}}", "host": ["{{baseUrl}}"], "path": ["api", "products", "{{ciProductId}}"] }
       }
+    },
+    {
+      "name": "CI-10 [API 3 - FR-12 RBAC Regression] Regular user POST /api/products must return 403 (Exposes BUG-API3-01)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('[CI-10] RBAC/BFLA (SEC-03 / API5:2023): Regular user POST /api/products must return 403 Forbidden', () => {",
+              "  pm.response.to.have.status(403);",
+              "});",
+              "if ((pm.response.code === 200 || pm.response.code === 201) && pm.response.json().id) {",
+              "  pm.sendRequest({ url: (pm.environment.get('baseUrl') || 'http://localhost:3000') + '/api/products/' + pm.response.json().id, method: 'DELETE', header: { 'Authorization': 'Bearer ' + pm.environment.get('adminToken'), 'X-Student-Id': '23120397' } }, () => {});",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{ciUserToken}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"name\":\"CI RBAC Unauthorized Attempt\",\"price\":10000,\"category_id\":1}" },
+        "url": { "raw": "{{baseUrl}}/api/products", "host": ["{{baseUrl}}"], "path": ["api", "products"] }
+      }
     }
   ]
 }
