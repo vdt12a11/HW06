@@ -1,0 +1,66 @@
+name: HW06 API Tests (Postman & Newman)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  api-test-gate:
+    name: EShop API Test Harness (Newman)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Checkout HW06 Repository
+        uses: actions/checkout@v4
+
+      - name: 2. Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: 3. Install HW06 Test Runner Dependencies (Newman + htmlextra)
+        run: npm ci
+
+      - name: 4. Clone & Setup EShop SUT Backend
+        run: |
+          git clone --depth 1 https://github.com/ttbhanh/eshop-sut.git ./eshop-sut
+          cd ./eshop-sut/backend
+          npm install
+
+      - name: 5. Start EShop Backend & Wait Until Ready (No Fixed Sleep)
+        run: |
+          cd ./eshop-sut/backend
+          node server.js > ../../eshop-server.log 2>&1 &
+          echo "Waiting for http://localhost:3000/api/products ..."
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:3000/api/products > /dev/null; then
+              echo "EShop backend is UP on attempt $i!"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "EShop backend failed to start within 30s!"
+          cat ../../eshop-server.log
+          exit 1
+
+      - name: 6. Run Newman API Test Gate (All 3 APIs - X-Student-Id 23120397)
+        run: |
+          npx newman run postman/EShop_HW06_CI_Gate.json \
+            -e postman/EShop_Local.postman_environment.json \
+            -r cli,htmlextra \
+            --reporter-htmlextra-export reports/ci-newman-report.html \
+            --reporter-htmlextra-title "HW06 CI/CD Newman Report - Run by: 23120397"
+
+      - name: 7. Upload Newman HTML Report Artifact (Always)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hw06-newman-ci-report
+          path: |
+            reports/ci-newman-report.html
+            eshop-server.log
+          retention-days: 30
