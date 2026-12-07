@@ -1,0 +1,19 @@
+# API 2 — Extended Test Cases (Human-Authored)
+## Endpoint: `POST /api/apply-coupon` (`FR-09: Discount Coupons` — Pool B)
+
+- **Tác giả:** VĂN ĐỨC TUẤN (`23120397`)
+- **Số lượng bổ sung:** **6 test cases** (`API2-EXT-01` → `API2-EXT-06`, vượt chuẩn tối thiểu $\ge 5$ TCs).
+- **Tổng số test cases cho API 2 sau khi mở rộng:** $36 + 6 = \mathbf{42\text{ test cases}}$.
+
+---
+
+## Danh Sách 6 Test Cases Tự Mở Rộng & Phân Tích Nguyên Nhân AI Bỏ Sót
+
+| TC ID | Tên Test Case | Trục / Chuẩn | Kịch bản & Dữ liệu đầu vào | Expected Result | Tại sao AI bỏ sót? (Root Cause Analysis) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`API2-EXT-01`** | **Fixed Discount Exceeding Order Total (`final_amount >= 0` Floor Check)** | Business Logic / Financial Integrity | 1. Admin tạo mã fixed giảm `500,000₫`, `min_order_amount = 0`.<br>2. User áp dụng mã này cho đơn hàng `total_amount = 100,000₫`. | `final_amount` phải được chặn ở mức `>= 0` (tuyệt đối không âm `-400,000₫` gây lợi nhuận ngược). | **Spec & Seed Bias:** AI chỉ lấy 4 mã mẫu trong `README.md` (`SAVE10`, `BIGBUY`, `VIP100`, `EXPIRED`) vốn đều có `min_order_amount >= discount_value`, nên không bao giờ nghĩ tới kịch bản `discount_value > total_amount`. |
+| **`API2-EXT-02`** | **BOLA / IDOR Cross-User Quota Bypass (`API1:2023`)** | Security (`API1:2023` BOLA) + State C5 | 1. User A dùng hết 1/1 lượt mã `SAVE10`.<br>2. User A giữ nguyên JWT của mình nhưng gửi `user_id` của User B (chưa dùng) trong body để lách giới hạn C5. | Phải từ chối (`403 Forbidden` hoặc `400` hết lượt vì tính theo JWT User A), không cho phép ăn cắp hạn mức của User B. | **Model Limitation (Single-Request Bias):** AI chỉ thử gửi `user_id: 1` một lần đơn lẻ (`TC26`) mà không đặt trong chuỗi khai thác thực tế (dùng hết quota của mình rồi mạo danh `user_id` nạn nhân để bypass C5). |
+| **`API2-EXT-03`** | **Floating-Point Precision & Math Invariant (`total_amount = 333333`)** | Domain Math / Precision | Áp dụng `SAVE10` (10%) cho đơn hàng số lẻ `total_amount = 333333`. | `200 OK`; `discount_amount` và `final_amount` là số hữu hạn (không `NaN`), và `Math.abs((discount_amount + final_amount) - 333333) < 0.01`. | **Prompt / Model Limitation:** AI thường chọn số tròn đẹp (`500000`, `600000`, `1000000000`) nên bỏ qua lỗi làm tròn số thực hoặc sai lệch cộng trừ tiền tệ. |
+| **`API2-EXT-04`** | **Malformed JSON Body & Stack-Trace Leakage (`API8:2023`)** | Security (`API8:2023`) + NFR 8 (Slide 22) | Gửi `POST /api/apply-coupon` với `Content-Type: application/json` và body lỗi cú pháp `{"code": "SAVE10", "total_amount": `. | Trả `400 Bad Request` dạng JSON, tuyệt đối không trả HTML Express chứa `node_modules` stack trace. | **Spec Limitation:** `api_specification.md` chỉ mô tả payload JSON hợp lệ; AI bỏ qua kiểm thử lỗi parser ở tầng Express middleware. |
+| **`API2-EXT-05`** | **Unsupported `Content-Type: text/plain` Protocol Test** | Contract / Protocol | Gửi `POST /api/apply-coupon` với `Content-Type: text/plain` và raw body JSON hợp lệ. | Trả `400` hoặc `415` (tuyệt đối không crash `500 Internal Server Error`). | **Model Limitation:** AI mặc định header luôn là `application/json`, bỏ qua kiểm thử sai lệch Content-Type. |
+| **`API2-EXT-06`** | **Dynamic Coupon Lifecycle (`Admin Create` → `User Apply OK` → `Admin Delete` → `User Re-Apply Rejected`)** | State Transition (`C1` Side-Effect, Slide 9) | 1. Admin `POST /api/admin/coupons` tạo mã tạm `HW06DYN...`.<br>2. User áp dụng mã này → `200 OK`.<br>3. Admin `DELETE /api/admin/coupons/:id` xóa mã.<br>4. User áp dụng lại mã vừa xóa → phải bị từ chối (`400`/`404`). | Chứng minh toàn vẹn trạng thái `Active → Deleted` của điều kiện `C1` trên dữ liệu động. | **Multi-Endpoint Orchestration:** Kịch bản đòi hỏi phối hợp 2 vai trò (Admin + User) trên 3 endpoint khác nhau (`/admin/coupons`, `/apply-coupon`, `DELETE /admin/coupons/:id`), vượt ra ngoài phạm vi đơn endpoint khi AI sinh test case. |
