@@ -26,8 +26,8 @@ Trigger (push / PR) ──► Build (npm ci + clone EShop) ──► Readiness P
 
 | Sample Commit | Trạng thái Pipeline | Mô tả kịch bản | Commit Link & GitHub Actions Run | Screenshot |
 | :--- | :---: | :--- | :--- | :--- |
-| **Sample Commit A (Green — All Passing)** | **PASS (9/9 requests, 13/13 assertions)** | Chạy `EShop_HW06_CI_Gate.json` trên các luồng hoạt động ổn định của cả 3 API (`FR-01` register + login, `FR-09` `BIGBUY`/`EXPIRED`/`NOTEXIST99`, `FR-15` create/get/delete). Đã kiểm chứng local exit code `0`. | *(Cập nhật link commit & Actions run sau khi push lên GitHub repo public)* | `screenshots/ci_pass_run.png` |
-| **Sample Commit B (Red — 1 Test Case Failing)** | **FAIL (1 assertion failed)** | Bổ sung 1 test case kiểm tra lỗi thật của SUT (ví dụ: `[CI-10 / API3-TC26] RBAC: Regular user POST /api/products -> must return 403 Forbidden`) khiến CI Gate chuyển đỏ, chặn merge đúng chuẩn Continuous Integration. | *(Cập nhật link commit & Actions run sau khi push lên GitHub repo public)* | `screenshots/ci_fail_run.png` |
+| **Sample Commit A (Green — All Passing)** | **PASS (9/9 requests, 13/13 assertions)** | Chạy `EShop_HW06_CI_Gate.json` trên các luồng hoạt động ổn định của cả 3 API (`FR-01` register + login, `FR-09` `BIGBUY`/`EXPIRED`/`NOTEXIST99`, `FR-15` create/get/delete). | Commit: [`e29c1ac`](https://github.com/vdt12a11/HW06/commit/e29c1ac828511aa2c2f992d8a83ffbea4a4f9d15)<br>Actions: `https://github.com/vdt12a11/HW06/actions` | `screenshots/ci_pass_run.png` |
+| **Sample Commit B (Red — 1 Test Case Failing)** | **FAIL (13/14 passed, 1 assertion failed)** | Bổ sung đúng 1 test case hồi quy RBAC (`CI-10`: user thường gọi `POST /api/products` phải trả `403`, thực tế SUT trả `200` — `BUG-API3-01`) khiến CI Gate chuyển đỏ, chặn merge đúng chuẩn CI. | Commit: [`e5d7d68`](https://github.com/vdt12a11/HW06/commit/e5d7d68674464c8542014c2d3de6db74dfb41a56)<br>Actions: `https://github.com/vdt12a11/HW06/actions` | `screenshots/ci_fail_run.png` |
 
 ---
 

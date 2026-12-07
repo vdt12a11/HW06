@@ -1,0 +1,9 @@
+# AI Critique — HW06 API Testing (Mandatory, 200–300 Words)
+
+- **Student:** VĂN ĐỨC TUẤN (`23120397`)
+
+During HW06, AI accelerated initial test drafting across three EShop endpoints (`POST /api/register`, `POST /api/apply-coupon`, and `POST /api/products`), generating 108 structured test cases in minutes. However, human audit revealed concrete flaws: 7 cases were invalid and 42 were incomplete. Specifically, AI misguessed HTTP status codes (`201` instead of `200 OK` on registration; `400` instead of `401 Unauthorized` for missing JWT and `403 Forbidden` for non-admin RBAC violations), hallucinated the frontend-only `confirmPassword` field into the backend API payload, and mutated seed product `/1` directly—destroying test data and causing ordering flakes. Even more critically, AI missed major genuine SUT bugs that only human-extended tests uncovered: plaintext `password` leakage via `GET /api/users/me` (`BUG-API1-03`), negative `final_amount = -400,000₫` when a fixed coupon exceeds order total (`BUG-API2-06`), missing validation parity on `PUT /api/products/:id` (`BUG-API3-02`), double-delete idempotency returning `200` (`BUG-API3-04`), and Express HTML stack-trace leakage (`node_modules`) plus `500` crashes on `Content-Type: text/plain`.
+
+AI failed to catch these issues because of single-request tunnel vision, seed-data bias, and lack of runtime feedback. It treats each endpoint in isolation rather than chaining multi-step side-effects (`register → login → /users/me`) or testing HTTP middleware boundaries outside happy-path JSON specs.
+
+The core principle I learned is **"AI drafts hypotheses; humans verify against specs and live execution."** Treating AI as a disciplined step-by-step assistant—never an oracle—ensures we fix script defects (such as Postman variable scope shadowing) while preserving honest failing assertions that expose genuine SUT defects.

@@ -117,3 +117,15 @@
 - **Actions Taken:** Tạo `.github/workflows/api-tests.yml`, `postman/EShop_HW06_CI_Gate.json`, fix `CI-08` (`Number(d.price)`), chạy Newman CI Gate đạt 13/13 assertions PASS (exit code 0), viết `CICD_Report.md`, `agent-skill/generator_pseudocode.py`, `agent-skill/SKILL.md`, `agent-skill/README.md`, cập nhật `AI_Audit_Report.md`.
 - **AI Output:** Hoàn tất Phase 5 (sẵn sàng push lên GitHub repo public để lấy 2 sample runs Pass/Fail) và Phase 6 (mã giả + reusable Skill + khung hướng dẫn tự vẽ sơ đồ).
 - **Bloom-AI Level & Next Steps:** `G9.5 (Create)` — Push lên GitHub repo public (2 sample commits Pass/Fail), tạo GitHub Issues, sinh viên tự vẽ `architecture_diagram.png`, và hoàn thiện Phase 7 (Main Report, AI Critique, PDF, đóng gói `.zip`).
+
+---
+
+## Entry #10 — Push 2 Sample Commits CI/CD lên GitHub & Hoàn Thiện Báo Cáo Phase 7
+- **AI Tool:** Antigravity (Gemini 4 Neon / Google DeepMind)
+- **Date & Time:** 2026-12-07 16:11:21 (+07:00)
+- **User Prompt:**
+  > https://github.com/vdt12a11/HW06
+- **Goal & Plan:** Kết nối remote `origin` (`https://github.com/vdt12a11/HW06.git`), push Sample Commit A (All-Passing `e29c1ac`), tạo & kiểm chứng local rồi push Sample Commit B (1 Failing `e5d7d68` với test RBAC `CI-10`), hoàn thiện `Main_report.md`, `AI_Critique.md` (234 từ), `README.md`, `CICD_Report.md` và xuất `git_commit_log.txt`.
+- **Actions Taken:** Push 2 sample commits lên GitHub Actions, viết `Main_report.md` & `AI_Critique.md` (234 từ), cập nhật `CICD_Report.md` & `README.md` với số liệu 126 TCs & 18 bugs, xuất `git_commit_log.txt`.
+- **AI Output:** Hoàn tất toàn bộ tài liệu Markdown, mã nguồn kiểm thử, CI/CD 2 sample commits và lịch sử Git commits.
+- **Bloom-AI Level & Next Steps:** `G9.5 (Create)` — Sinh viên kiểm tra 2 runs trên GitHub Actions (chụp screenshot), tự vẽ `agent-skill/architecture_diagram.png`, chụp screenshot console `X-Student-Id: 23120397`, tạo GitHub Issues, xuất PDF và nén file nộp bài `23120397_HW06_AI_API_100.zip`.
