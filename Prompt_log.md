@@ -57,3 +57,15 @@
 - **Actions Taken:** Đang thực thi Phase 0 (sẽ cập nhật kết quả sau khi hoàn tất bước cài đặt và commit).
 - **AI Output:** Hoàn tất khung dự án HW06, bộ luật `AGENTS.md`, cài đặt Newman cục bộ và xác nhận EShop Backend chạy tại `http://localhost:3000`.
 - **Bloom-AI Level & Next Steps:** `G9.2 (Apply)` — Chuyển sang Phase 1 (API 1: `FR-01 POST /api/register`).
+
+---
+
+## Entry #05 — Thực hiện Phase 1: Pipeline đầy đủ cho API 1 (`FR-01: POST /api/register`)
+- **AI Tool:** Antigravity (Gemini 4 Neon / Google DeepMind)
+- **Date & Time:** 2026-12-07 15:21:54 (+07:00)
+- **User Prompt:**
+  > triển khai phase 1 đi
+- **Goal & Plan:** Thực hiện trọn vẹn 4 bước cho API 1 (`FR-01: POST /api/register`): (1) Generate 36 AI TCs phủ 4 trục; (2) Human Audit gắn nhãn `VALID`/`INVALID`/`INCOMPLETE` và tinh chỉnh; (3) Extend thêm 6 TCs tự viết + phân tích nguyên nhân AI bỏ sót; (4) Hiện thực Postman Collection (Pre-request `X-Student-Id: 23120397`, 6 tầng assertion) + Data-driven JSON + chạy Newman trên `http://localhost:3000` và phân loại kết quả (Script Defect vs. Genuine SUT Bug).
+- **Actions Taken:** Tạo `test-cases/api1_register_ai_raw.md` (commit `8cf76f0`), `test-cases/api1_register_audited.md` (commit `29cb865`), `test-cases/api1_register_extended.md` (commit `da8c7e6`), `postman/EShop_HW06_Collection.json`, `postman/data/api1_register_data.json`, và chạy Newman trên `http://localhost:3000`.
+- **AI Output:** Hoàn tất 42 test cases (36 AI audited + 6 Human Extended), xuất Newman HTML reports và phân loại lỗi thực tế của EShop SUT.
+- **Bloom-AI Level & Next Steps:** `G9.3 (Analyse)` & `G9.4 (Collaborate)` — Chuyển sang Phase 2 (API 2: `FR-09 POST /api/apply-coupon`).

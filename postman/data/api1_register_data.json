@@ -1,0 +1,284 @@
+[
+  {
+    "tcId": "API1-TC01",
+    "title": "Happy path valid registration",
+    "category": "Domain - Valid EP",
+    "payload": { "name": "Nguyen Van A", "email": "valid_user_{{ts}}@eshop.com", "password": "Password1!" },
+    "expectedStatuses": [200],
+    "expectSuccessSchema": true,
+    "checkNoPasswordLeak": true
+  },
+  {
+    "tcId": "API1-TC02",
+    "title": "Valid Vietnamese Unicode name",
+    "category": "Domain - Valid Unicode",
+    "payload": { "name": "Nguyễn Thị Hương", "email": "vn_name_{{ts}}@eshop.com", "password": "Password1!" },
+    "expectedStatuses": [200],
+    "expectSuccessSchema": true
+  },
+  {
+    "tcId": "API1-TC03",
+    "title": "Name minimum boundary (1 char)",
+    "category": "Domain - BVA Min",
+    "payload": { "name": "A", "email": "min_name_{{ts}}@eshop.com", "password": "Password1!" },
+    "expectedStatuses": [200],
+    "expectSuccessSchema": true
+  },
+  {
+    "tcId": "API1-TC04",
+    "title": "Empty name rejected",
+    "category": "Domain - Invalid Empty",
+    "payload": { "name": "", "email": "empty_name_{{ts}}@eshop.com", "password": "Password1!" },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API1-TC05",
+    "title": "Whitespace-only name rejected",
+    "category": "Domain - Invalid Whitespace",
+    "payload": { "name": "   ", "email": "ws_name_{{ts}}@eshop.com", "password": "Password1!" },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API1-TC06",
+    "title": "Missing name field rejected",
+    "category": "Domain - Missing Required",
+    "payload": { "email": "no_name_{{ts}}@eshop.com", "password": "Password1!" },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API1-TC07",
+    "title": "Over-length name (256 chars) defensive boundary",
+    "category": "Domain - BVA Max+1",
+    "payload": { "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "email": "long_name_{{ts}}@eshop.com", "password": "Password1!" },
+    "expectedStatuses": [200, 400],
+    "expectErrorSchema": false
+  },
+  {
+    "tcId": "API1-TC08",
+    "title": "Empty email rejected",
+    "category": "Domain - Invalid Empty",
+    "payload": { "name": "Test User", "email": "", "password": "Password1!" },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API1-TC09",
+    "title": "Missing email field rejected",
+    "category": "Domain - Missing Required",
+    "payload": { "name": "Test User", "password": "Password1!" },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API1-TC10",
+    "title": "Email missing @ symbol rejected",
+    "category": "Domain - Invalid Format",
+    "payload": { "name": "Test User", "email": "invalidemail.com", "password": "Password1!" },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API1-TC11",
+    "title": "Email missing domain after @ rejected",
+    "category": "Domain - Invalid Format",
+    "payload": { "name": "Test User", "email": "user@", "password": "Password1!" },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API1-TC12",
+    "title": "Email containing whitespace rejected",
+    "category": "Domain - Invalid Format",
+    "payload": { "name": "Test User", "email": "user name@eshop.com", "password": "Password1!" },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API1-TC13",
+    "title": "Password valid min boundary (8 chars strong)",
+    "category": "Domain - BVA Min (8)",
+    "payload": { "name": "Test User", "email": "pwd8_{{ts}}@eshop.com", "password": "Abcdef1!" },
+    "expectedStatuses": [200],
+    "expectSuccessSchema": true
+  },
+  {
+    "tcId": "API1-TC14",
+    "title": "Password below min boundary (7 chars) rejected",
+    "category": "Domain - BVA Min-1 (7)",
+    "payload": { "name": "Test User", "email": "pwd7_{{ts}}@eshop.com", "password": "Abcde1!" },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API1-TC15",
+    "title": "Password missing uppercase letter rejected",
+    "category": "Domain - Invalid Complexity",
+    "payload": { "name": "Test User", "email": "pwd_noupper_{{ts}}@eshop.com", "password": "password1!" },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API1-TC16",
+    "title": "Password missing lowercase letter rejected",
+    "category": "Domain - Invalid Complexity",
+    "payload": { "name": "Test User", "email": "pwd_nolower_{{ts}}@eshop.com", "password": "PASSWORD1!" },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API1-TC17",
+    "title": "Password missing digit rejected",
+    "category": "Domain - Invalid Complexity",
+    "payload": { "name": "Test User", "email": "pwd_nodigit_{{ts}}@eshop.com", "password": "Password!@" },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API1-TC18",
+    "title": "Password missing special char rejected",
+    "category": "Domain - Invalid Complexity",
+    "payload": { "name": "Test User", "email": "pwd_nospec_{{ts}}@eshop.com", "password": "Password123" },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API1-TC19",
+    "title": "Duplicate existing user email rejected",
+    "category": "State - Duplicate Active",
+    "payload": { "name": "Dup User", "email": "test@eshop.com", "password": "Password1!" },
+    "expectedStatuses": [400, 409],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API1-TC20",
+    "title": "Duplicate existing admin email rejected",
+    "category": "State - Duplicate Admin",
+    "payload": { "name": "Fake Admin", "email": "admin@eshop.com", "password": "Password1!" },
+    "expectedStatuses": [400, 409],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API1-TC21",
+    "title": "Case-insensitive duplicate email (TEST@ESHOP.COM) rejected",
+    "category": "State - Case-Insensitive Dup",
+    "payload": { "name": "Case Dup", "email": "TEST@ESHOP.COM", "password": "Password1!" },
+    "expectedStatuses": [400, 409],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API1-TC24",
+    "title": "SQL Injection in email field rejected",
+    "category": "Security - SEC-05 SQLi",
+    "payload": { "name": "SQLi User", "email": "' OR '1'='1", "password": "Password1!" },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API1-TC25",
+    "title": "SQL Injection in name field handled safely without 500",
+    "category": "Security - SEC-05 SQLi",
+    "payload": { "name": "Robert'); DROP TABLE users;--", "email": "sqli_name_{{ts}}@eshop.com", "password": "Password1!" },
+    "expectedStatuses": [200, 400],
+    "expectErrorSchema": false
+  },
+  {
+    "tcId": "API1-TC26",
+    "title": "XSS payload in name field rejected or not echoed unescaped",
+    "category": "Security - SEC-04 XSS",
+    "payload": { "name": "<script>alert('xss')</script>", "email": "xss_name_{{ts}}@eshop.com", "password": "Password1!" },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API1-TC27",
+    "title": "Mass Assignment role=admin accepted without leaking elevated role",
+    "category": "Security - SEC-06 / API3:2023",
+    "payload": { "name": "Hacker", "email": "mass_assign_{{ts}}@eshop.com", "password": "Password1!", "role": "admin" },
+    "expectedStatuses": [200, 400],
+    "expectErrorSchema": false
+  },
+  {
+    "tcId": "API1-TC28",
+    "title": "Response never leaks plaintext password",
+    "category": "Security - SEC-01 Data Exposure",
+    "payload": { "name": "Safe User", "email": "no_pwd_leak_{{ts}}@eshop.com", "password": "Password1!" },
+    "expectedStatuses": [200],
+    "expectSuccessSchema": true,
+    "checkNoPasswordLeak": true
+  },
+  {
+    "tcId": "API1-TC29",
+    "title": "Empty password rejected",
+    "category": "Domain + Security",
+    "payload": { "name": "No Pwd", "email": "nopwd_{{ts}}@eshop.com", "password": "" },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API1-TC30",
+    "title": "Type confusion (numeric/object fields) rejected with 400",
+    "category": "Security - Type Confusion",
+    "payload": { "name": 12345, "email": 99999, "password": { "$ne": "" } },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API1-TC31",
+    "title": "Null password rejected cleanly (Refined from Audit)",
+    "category": "Domain - Invalid Null",
+    "payload": { "name": "Null Pwd", "email": "nullpwd_{{ts}}@eshop.com", "password": null },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API1-TC32",
+    "title": "Success response strictly matches JSON Schema contract",
+    "category": "Schema - Success Contract",
+    "payload": { "name": "Schema User", "email": "schema_ok_{{ts}}@eshop.com", "password": "Password1!" },
+    "expectedStatuses": [200],
+    "expectSuccessSchema": true
+  },
+  {
+    "tcId": "API1-TC33",
+    "title": "Error response strictly matches Error Contract Schema",
+    "category": "Schema - Error Contract",
+    "payload": { "name": "", "email": "bad", "password": "123" },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API1-TC34",
+    "title": "Response header includes Content-Type application/json",
+    "category": "Contract - Headers",
+    "payload": { "name": "Header User", "email": "header_ok_{{ts}}@eshop.com", "password": "Password1!" },
+    "expectedStatuses": [200],
+    "expectSuccessSchema": true
+  },
+  {
+    "tcId": "API1-TC35",
+    "title": "Empty JSON object body rejected with 400",
+    "category": "Schema - Empty Object",
+    "payload": {},
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  },
+  {
+    "tcId": "API1-TC36",
+    "title": "Response latency within NFR target (< 2000ms)",
+    "category": "NFR - Performance Latency",
+    "payload": { "name": "Perf User", "email": "perf_ok_{{ts}}@eshop.com", "password": "Password1!" },
+    "expectedStatuses": [200],
+    "expectSuccessSchema": true
+  },
+  {
+    "tcId": "API1-EXT-05",
+    "title": "Zero-width space Unicode name rejected (Human Extended)",
+    "category": "Extended - Unicode Edge",
+    "payload": { "name": "\u200B\u200B\u200B", "email": "zwsp_{{ts}}@eshop.com", "password": "Password1!" },
+    "expectedStatuses": [400],
+    "expectErrorSchema": true
+  }
+]
