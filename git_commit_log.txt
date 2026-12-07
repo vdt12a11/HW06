@@ -1,0 +1,213 @@
+﻿commit 0c90a3a0143a467203f884e947e711963f6b09e6
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-07 16:14:43 +0700
+
+    docs(reports): finalize Main_report, AI_Critique (234 words), CICD_Report, and README
+
+ AI_Critique.md |   9 ++++++
+ CICD_Report.md |   4 +--
+ Main_report.md | 100 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ Prompt_log.md  |  12 +++++++
+ README.md      |  75 ++++++++++++++++++-------------------------
+ 5 files changed, 155 insertions(+), 45 deletions(-)
+
+commit e5d7d68674464c8542014c2d3de6db74dfb41a56
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-07 16:12:57 +0700
+
+    test(ci): add RBAC regression test CI-10 exposing BUG-API3-01 (1 failing test sample)
+
+ postman/EShop_HW06_CI_Gate.json | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+
+commit e29c1ac828511aa2c2f992d8a83ffbea4a4f9d15
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-07 16:07:55 +0700
+
+    feat(agent-skill): design AI-driven API test generator pseudocode and reusable SKILL.md
+
+ AI_Audit_Report.md                  |   1 +
+ Prompt_log.md                       |  12 ++
+ agent-skill/README.md               |  27 ++++
+ agent-skill/SKILL.md                |  52 ++++++++
+ agent-skill/generator_pseudocode.py | 254 ++++++++++++++++++++++++++++++++++++
+ 5 files changed, 346 insertions(+)
+
+commit 11f1753520e871818a3f2f0236aef67f681c0d1b
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-07 16:06:24 +0700
+
+    ci: add GitHub Actions API test workflow, passing CI gate collection, and CICD report
+
+ .github/workflows/api-tests.yml |   66 +
+ CICD_Report.md                  |   39 +
+ postman/EShop_HW06_CI_Gate.json |  265 ++++
+ reports/ci-newman-report.html   | 3310 +++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 3680 insertions(+)
+
+commit 2177b26585357d040a1b165c05b0d15df4133e03
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-07 15:58:40 +0700
+
+    feat(phase4): add audited OpenAPI 3.0 spec, full Newman HTML report, and Excel workbook
+
+ AI_Audit_Report.md                |     1 +
+ Prompt_log.md                     |    12 +
+ openapi/eshop_openapi.yaml        |   388 +
+ openapi/openapi_audit.md          |    13 +
+ reports/EShop_HW06_TestCases.xlsx |   Bin 0 -> 126520 bytes
+ reports/newman-full-report.html   | 14077 ++++++++++++++++++++++++++++++++++++
+ scripts/execution_status_map.json |   139 +
+ scripts/export-excel.js           |   142 +
+ 8 files changed, 14772 insertions(+)
+
+commit ca06c7e1ddf7e93d23ca6213df850ef4bf163c6c
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-07 15:55:20 +0700
+
+    test(api3): implement Postman CRUD/RBAC suite and execute Newman run for FR-15
+
+ AI_Audit_Report.md                   |    1 +
+ Bug_Report.md                        |   40 +
+ Prompt_log.md                        |   12 +
+ package.json                         |    3 +-
+ postman/EShop_HW06_Collection.json   |  847 ++++
+ postman/data/api3_products_data.json |  263 +
+ reports/api3-data-driven-report.html | 9246 ++++++++++++++++++++++++++++++++++
+ reports/api3-state-rbac-report.html  | 5340 ++++++++++++++++++++
+ 8 files changed, 15751 insertions(+), 1 deletion(-)
+
+commit 99831dfc091451645bad1c6af2866bb8063a6dc9
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-07 15:51:32 +0700
+
+    feat(api3): extend FR-15 with 6 human-authored idempotency, PUT parity, and protocol tests
+
+ AI_Audit_Report.md                   |  1 +
+ test-cases/api3_products_extended.md | 19 +++++++++++++++++++
+ 2 files changed, 20 insertions(+)
+
+commit 5d9a79f62e2bdacffe7c0f5a1e56f2e59da8fc35
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-07 15:50:47 +0700
+
+    docs(api3): audit and refine 36 AI test cases for FR-15 (VALID/INVALID/INCOMPLETE)
+
+ AI_Audit_Report.md                  |  1 +
+ test-cases/api3_products_audited.md | 52 +++++++++++++++++++++++++++++++++++++
+ 2 files changed, 53 insertions(+)
+
+commit 6291d329905f4a6491a99ee6746d124271828792
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-07 15:49:46 +0700
+
+    feat(api3): generate 36 AI test cases for FR-15 POST /api/products CRUD
+
+ test-cases/api3_products_ai_raw.md | 70 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+
+commit 44f16031a9a391b4dbffa5d586cbe81101aa5968
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-07 15:38:31 +0700
+
+    test(api2): implement Postman suite, fix adminToken scope, and execute Newman run for FR-09
+
+ AI_Audit_Report.md                      |     1 +
+ Bug_Report.md                           |    51 +
+ Prompt_log.md                           |    12 +
+ package.json                            |     3 +-
+ postman/EShop_HW06_Collection.json      |  1169 ++-
+ postman/data/api2_coupon_data.json      |   319 +
+ reports/api2-data-driven-report.html    | 11329 ++++++++++++++++++++++++++++++
+ reports/api2-state-security-report.html |  5822 +++++++++++++++
+ 8 files changed, 18679 insertions(+), 27 deletions(-)
+
+commit 5f8c2b46c7ef99ebfc671c1f53ffe4bdd8fe0064
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-07 15:32:53 +0700
+
+    feat(api2): extend FR-09 with 6 human-authored BOLA, math, state, and protocol test cases
+
+ AI_Audit_Report.md                 |  1 +
+ test-cases/api2_coupon_extended.md | 19 +++++++++++++++++++
+ 2 files changed, 20 insertions(+)
+
+commit 98770df0010a8c222b4ef9b64719222366315ba1
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-07 15:32:07 +0700
+
+    docs(api2): audit and refine 36 AI test cases for FR-09 (VALID/INVALID/INCOMPLETE)
+
+ AI_Audit_Report.md                |  1 +
+ test-cases/api2_coupon_audited.md | 52 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 53 insertions(+)
+
+commit ceb1785d32fbba322180ee48ffb83f6cdbd0a4a5
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-07 15:31:05 +0700
+
+    feat(api2): generate 36 AI test cases for FR-09 POST /api/apply-coupon
+
+ test-cases/api2_coupon_ai_raw.md | 70 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+
+commit d7f5202737247325fee640b47a7799a1902f8c2a
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-07 15:28:46 +0700
+
+    test(api1): implement Postman collection, data-driven suite, and execute Newman run for FR-01
+
+ AI_Audit_Report.md                      |     1 +
+ Bug_Report.md                           |    53 +
+ Prompt_log.md                           |    12 +
+ package.json                            |     3 +-
+ postman/EShop_HW06_Collection.json      |   471 ++
+ postman/data/api1_register_data.json    |   284 +
+ reports/api1-data-driven-report.html    | 11909 ++++++++++++++++++++++++++++++
+ reports/api1-state-protocol-report.html |  4080 ++++++++++
+ 8 files changed, 16812 insertions(+), 1 deletion(-)
+
+commit da8c7e6e24848a7f73b876dec8eaa12b233290fa
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-07 15:25:03 +0700
+
+    feat(api1): extend FR-01 with 6 human-authored security, state, and contract test cases
+
+ AI_Audit_Report.md                   |  1 +
+ test-cases/api1_register_extended.md | 19 +++++++++++++++++++
+ 2 files changed, 20 insertions(+)
+
+commit 29cb8658c060f825a88317c61d6653ff787d5103
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-07 15:24:14 +0700
+
+    docs(api1): audit and refine 36 AI test cases for FR-01 (VALID/INVALID/INCOMPLETE)
+
+ AI_Audit_Report.md                  |  2 +-
+ test-cases/api1_register_audited.md | 52 +++++++++++++++++++++++++++++++++++++
+ 2 files changed, 53 insertions(+), 1 deletion(-)
+
+commit 8cf76f011c0076d1f562c36eff6b28d0e95f1b6f
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-07 15:23:08 +0700
+
+    feat(api1): generate 36 AI test cases for FR-01 POST /api/register
+
+ test-cases/api1_register_ai_raw.md | 70 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+
+commit 46beec274f1e11ee5d172038d9122ab261a67e1c
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-07 15:17:12 +0700
+
+    chore: initialize HW06 API Testing workspace, AGENTS.md, Newman setup, and audit logs
+
+ .gitignore                                   |    7 +
+ AGENTS.md                                    |  106 ++
+ AI_Audit_Report.md                           |   15 +
+ Prompt_log.md                                |   59 +
+ README.md                                    |   64 +
+ package-lock.json                            | 2505 ++++++++++++++++++++++++++
+ package.json                                 |   19 +
+ postman/EShop_Local.postman_environment.json |   67 +
+ 8 files changed, 2842 insertions(+)
