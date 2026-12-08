@@ -1,4 +1,26 @@
-﻿commit 145fe7d729ae2264f40db6441c6fdcb9f74bc6f1
+﻿commit 57be5fdf72bbb0b2700977f1570c70f496340292
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-09 01:08:46 +0700
+
+    fix(docs): convert local file:/// links to portable relative paths
+
+ CICD_Report.md        |   4 ++--
+ Main_report.md        |  10 +++++-----
+ Main_report.pdf       | Bin 1117464 -> 1117688 bytes
+ README.md             |  20 ++++++++++----------
+ agent-skill/README.md |   4 ++--
+ 5 files changed, 19 insertions(+), 19 deletions(-)
+
+commit 6fb50772a5bf8eded977397881ee1148d1c1187f
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-09 01:04:27 +0700
+
+    chore: update final git_commit_log.txt for submission
+
+ git_commit_log.txt | 69 +++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 68 insertions(+), 1 deletion(-)
+
+commit 145fe7d729ae2264f40db6441c6fdcb9f74bc6f1
 Author: Admin <ductuan28122005@gmail.com>
 Date:   2026-12-09 01:04:27 +0700
 
