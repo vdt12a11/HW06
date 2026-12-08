@@ -3,6 +3,30 @@
 - **Sinh viên:** VĂN ĐỨC TUẤN (`23120397`)
 - **SUT:** EShop Backend API (`http://localhost:3000` — `https://github.com/ttbhanh/eshop-sut`)
 - **Nguyên tắc Triage:** Toàn bộ lỗi dưới đây là **Genuine SUT Bugs (True Positives)** được xác nhận qua thực thi thật bằng Postman/Newman; mọi assertion đều giữ đúng theo đặc tả `eshop-sut/README.md` và `api_specification.md`.
+- **GitHub Issues (18 Issues kèm ảnh bằng chứng):** `https://github.com/vdt12a11/HW06/issues` (chi tiết xem [`Bug_report_link_git_hub.txt`](Bug_report_link_git_hub.txt) và ảnh chụp [`screenshots/github_issues.png`](screenshots/github_issues.png))
+
+### Bảng Tra Cứu Nhanh 18 GitHub Issues
+
+| Bug ID | API | Severity | GitHub Issue Link | Ảnh bằng chứng |
+| :--- | :---: | :---: | :--- | :--- |
+| `BUG-API1-01` | API 1 | Critical | [#1](https://github.com/vdt12a11/HW06/issues/1) | `screenshots/bugs/api1_dd_failed.png` |
+| `BUG-API1-02` | API 1 | High | [#2](https://github.com/vdt12a11/HW06/issues/2) | `screenshots/bugs/api1_dd_failed.png` |
+| `BUG-API1-03` | API 1 | Critical | [#3](https://github.com/vdt12a11/HW06/issues/3) | `screenshots/bugs/api1_state_failed.png` |
+| `BUG-API1-04` | API 1 | Medium | [#4](https://github.com/vdt12a11/HW06/issues/4) | `screenshots/bugs/api1_state_failed.png` |
+| `BUG-API1-05` | API 1 | Medium | [#5](https://github.com/vdt12a11/HW06/issues/5) | `screenshots/bugs/api1_state_failed.png` |
+| `BUG-API2-01` | API 2 | Critical | [#6](https://github.com/vdt12a11/HW06/issues/6) | `screenshots/bugs/api2_dd_failed.png` |
+| `BUG-API2-02` | API 2 | High | [#7](https://github.com/vdt12a11/HW06/issues/7) | `screenshots/bugs/api2_dd_failed.png` |
+| `BUG-API2-03` | API 2 | Critical | [#8](https://github.com/vdt12a11/HW06/issues/8) | `screenshots/bugs/api2_dd_failed.png` |
+| `BUG-API2-04` | API 2 | Critical | [#9](https://github.com/vdt12a11/HW06/issues/9) | `screenshots/bugs/api2_state_failed.png` |
+| `BUG-API2-05` | API 2 | Critical | [#10](https://github.com/vdt12a11/HW06/issues/10) | `screenshots/bugs/api2_state_failed.png` |
+| `BUG-API2-06` | API 2 | High | [#11](https://github.com/vdt12a11/HW06/issues/11) | `screenshots/bugs/api2_state_failed.png` |
+| `BUG-API2-07` | API 2 | Medium | [#12](https://github.com/vdt12a11/HW06/issues/12) | `screenshots/bugs/api2_state_failed.png` |
+| `BUG-API3-01` | API 3 | Critical | [#13](https://github.com/vdt12a11/HW06/issues/13) | `screenshots/bugs/api3_state_failed.png` |
+| `BUG-API3-02` | API 3 | Critical | [#14](https://github.com/vdt12a11/HW06/issues/14) | `screenshots/bugs/api3_dd_failed.png` |
+| `BUG-API3-03` | API 3 | High | [#15](https://github.com/vdt12a11/HW06/issues/15) | `screenshots/bugs/api3_dd_failed.png` |
+| `BUG-API3-04` | API 3 | High | [#16](https://github.com/vdt12a11/HW06/issues/16) | `screenshots/bugs/api3_state_failed.png` |
+| `BUG-API3-05` | API 3 | Medium | [#17](https://github.com/vdt12a11/HW06/issues/17) | `screenshots/bugs/api3_state_failed.png` |
+| `BUG-API3-06` | API 3 | Medium | [#18](https://github.com/vdt12a11/HW06/issues/18) | `screenshots/bugs/api3_state_failed.png` |
 
 ---
 
@@ -16,7 +40,7 @@
   2. Thử bất kỳ payload sai đặc tả nào: `{"name":"","email":"bad","password":"123"}`, `{}` (body rỗng), `{"name":"   ",...}`, `{"name":"\u200B\u200B\u200B",...}`, hoặc `password: "Abcde1!"` (7 ký tự).
 - **Expected Result (`FR-01`):** Trả về HTTP `400 Bad Request` kèm thông báo lỗi JSON hợp lệ và không tạo tài khoản trong CSDL.
 - **Actual Result:** Backend trả về **`200 OK`** (`{"message":"User registered successfully","id":...}`) và tạo thật tài khoản trong CSDL (kiểm chứng ở `API1-TC23`: tài khoản với mật khẩu `"123"` đăng nhập thành công ngay sau đó với `200 OK`).
-- **GitHub Issue:** *(Sẽ cập nhật link sau khi đẩy lên GitHub Issues ở Phase 4)*
+- **GitHub Issue:** [#1](https://github.com/vdt12a11/HW06/issues/1)
 
 ### `BUG-API1-02` — Cho phép đăng ký trùng Email (kể cả Email Admin & biến thể hoa/thường/khoảng trắng)
 - **Severity:** High | **Priority:** P1 | **Loại lỗi:** State Transition / Uniqueness (`FR-01`)

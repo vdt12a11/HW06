@@ -129,3 +129,15 @@
 - **Actions Taken:** Push 2 sample commits lên GitHub Actions, viết `Main_report.md` & `AI_Critique.md` (234 từ), cập nhật `CICD_Report.md` & `README.md` với số liệu 126 TCs & 18 bugs, xuất `git_commit_log.txt`.
 - **AI Output:** Hoàn tất toàn bộ tài liệu Markdown, mã nguồn kiểm thử, CI/CD 2 sample commits và lịch sử Git commits.
 - **Bloom-AI Level & Next Steps:** `G9.5 (Create)` — Sinh viên kiểm tra 2 runs trên GitHub Actions (chụp screenshot), tự vẽ `agent-skill/architecture_diagram.png`, chụp screenshot console `X-Student-Id: 23120397`, tạo GitHub Issues, xuất PDF và nén file nộp bài `23120397_HW06_AI_API_100.zip`.
+
+---
+
+## Entry #11 — Thu thập bằng chứng Screenshots (CI/CD, Console `X-Student-Id`) & Tạo 18 GitHub Issues
+- **AI Tool:** Antigravity (Gemini 4 Neon / Google DeepMind + Browser Subagent)
+- **Date & Time:** 2026-12-09 00:36:11 (+07:00)
+- **User Prompt:**
+  > tôi nhớ hồi trước đâu cần tạo mà bạn vẫn push issue đc mà
+- **Goal & Plan:** Chụp 6 ảnh bằng chứng Failed Tests từ các Newman HTML reports, push lên `screenshots/bugs/`, dùng Browser Subagent trên Chrome đã đăng nhập để tự động tạo đủ 18 GitHub Issues (`#1`–`#18`) kèm ảnh bằng chứng tại `https://github.com/vdt12a11/HW06/issues`, lưu danh sách link vào `Bug_report_link_git_hub.txt` và cập nhật `Bug_Report.md`.
+- **Actions Taken:** Lưu 5 ảnh CI/CD & Newman Console (`ci_actions_overview.jpg`, `ci_pass_run.png`, `ci_fail_run.png`, `console_student_id_1.jpg`, `console_student_id_2.jpg`); chụp 6 ảnh `screenshots/bugs/*.png`; tạo đủ 18 GitHub Issues (`#1`–`#18`); chụp `screenshots/github_issues.png` và `screenshots/github_issue_sample_detail.png`.
+- **AI Output:** 18/18 GitHub Issues đã mở và hiển thị ảnh bằng chứng trực tiếp tại `https://github.com/vdt12a11/HW06/issues`.
+- **Bloom-AI Level & Next Steps:** `G9.4 (Collaborate)` — Chỉ còn sinh viên tự vẽ `agent-skill/architecture_diagram.png`, sau đó xuất 3 file PDF và đóng gói `23120397_HW06_AI_API_100.zip`.
