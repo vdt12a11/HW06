@@ -1,4 +1,23 @@
-﻿commit 7bf1b00b091ef576a88b00753bfb79eda681a62b
+﻿commit 8c35d0036efe814171430d626e37cb16ccc69e9d
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-09 01:13:04 +0700
+
+    docs(critique): adjust pronoun in AI_Critique
+
+ AI_Critique.md  |   2 +-
+ AI_Critique.pdf | Bin 51952 -> 51971 bytes
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+
+commit 1c42e11a5bfe616e1060a550d867a0c7e23cceeb
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-09 01:12:05 +0700
+
+    chore: update git_commit_log.txt after AI_Critique update
+
+ git_commit_log.txt | 23 ++++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
+
+commit 7bf1b00b091ef576a88b00753bfb79eda681a62b
 Author: Admin <ductuan28122005@gmail.com>
 Date:   2026-12-09 01:12:05 +0700
 
