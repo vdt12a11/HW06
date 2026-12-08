@@ -1,4 +1,25 @@
-﻿commit 57be5fdf72bbb0b2700977f1570c70f496340292
+﻿commit 7bf1b00b091ef576a88b00753bfb79eda681a62b
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-09 01:12:05 +0700
+
+    docs(critique): rewrite AI_Critique in natural Vietnamese (258 words)
+
+ AI_Critique.md  |  10 ++--------
+ AI_Critique.pdf | Bin 57702 -> 51952 bytes
+ Main_report.md  |   2 +-
+ Main_report.pdf | Bin 1117688 -> 1117686 bytes
+ 4 files changed, 3 insertions(+), 9 deletions(-)
+
+commit 3300411fc91268382fa27a9b61f7eaf453fb2c61
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-09 01:08:46 +0700
+
+    chore: refresh git_commit_log.txt after portable links fix
+
+ git_commit_log.txt | 24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
+
+commit 57be5fdf72bbb0b2700977f1570c70f496340292
 Author: Admin <ductuan28122005@gmail.com>
 Date:   2026-12-09 01:08:46 +0700
 
