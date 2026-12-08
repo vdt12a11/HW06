@@ -1,4 +1,71 @@
-﻿commit 0c90a3a0143a467203f884e947e711963f6b09e6
+﻿commit 145fe7d729ae2264f40db6441c6fdcb9f74bc6f1
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-09 01:04:27 +0700
+
+    docs(final): add self-drawn diagram, [AI-02] docx/pdf, Main/Critique PDFs, and remove Prompt_log.md
+
+ .gitignore                                    |   2 +
+ AI_Critique.pdf                               | Bin 0 -> 57702 bytes
+ Main_report.md                                |  35 +++++--
+ Main_report.pdf                               | Bin 0 -> 1117464 bytes
+ Prompt_log.md                                 | 143 --------------------------
+ README.md                                     |   2 +-
+ [AI-02] - FIT@HCMUS - AI Audit Report_Vn.docx | Bin 0 -> 36661 bytes
+ [AI-02] - FIT@HCMUS - AI Audit Report_Vn.pdf  | Bin 0 -> 496243 bytes
+ agent-skill/architecture_diagram.png          | Bin 0 -> 138506 bytes
+ 9 files changed, 30 insertions(+), 152 deletions(-)
+
+commit 7abc44c5c1529c70176c78532fc87cce81e5e6c6
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-09 00:46:50 +0700
+
+    docs(bugs): link all 18 GitHub Issues (#1-#18) and add Issues page screenshots
+
+ Bug_Report.md                              |  26 +++++++++++++++++++++++++-
+ Bug_report_link_git_hub.txt                |  19 +++++++++++++++++++
+ Prompt_log.md                              |  12 ++++++++++++
+ screenshots/github_issue_sample_detail.png | Bin 0 -> 174223 bytes
+ screenshots/github_issues.png              | Bin 0 -> 297916 bytes
+ 5 files changed, 56 insertions(+), 1 deletion(-)
+
+commit f934ef8f490eee8eb85023c9e3ee335f8e51e5ee
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-09 00:37:59 +0700
+
+    docs(bugs): add 6 Newman Failed Tests evidence screenshots for GitHub Issues
+
+ screenshots/bugs/api1_dd_failed.png    | Bin 0 -> 69895 bytes
+ screenshots/bugs/api1_state_failed.png | Bin 0 -> 59067 bytes
+ screenshots/bugs/api2_dd_failed.png    | Bin 0 -> 71763 bytes
+ screenshots/bugs/api2_state_failed.png | Bin 0 -> 76773 bytes
+ screenshots/bugs/api3_dd_failed.png    | Bin 0 -> 70730 bytes
+ screenshots/bugs/api3_state_failed.png | Bin 0 -> 76196 bytes
+ 6 files changed, 0 insertions(+), 0 deletions(-)
+
+commit 219ff71683709753f5306f8d90bafeedde8c2ea9
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-09 00:36:29 +0700
+
+    docs(ci): add GitHub Actions and Newman console evidence screenshots
+
+ CICD_Report.md                       |   4 ++--
+ screenshots/ci_actions_overview.jpg  | Bin 0 -> 73000 bytes
+ screenshots/ci_fail_run.png          | Bin 0 -> 111503 bytes
+ screenshots/ci_pass_run.png          | Bin 0 -> 107446 bytes
+ screenshots/console_student_id_1.jpg | Bin 0 -> 133642 bytes
+ screenshots/console_student_id_2.jpg | Bin 0 -> 127252 bytes
+ 6 files changed, 2 insertions(+), 2 deletions(-)
+
+commit 032a83ab89b2b3629e6cf2b6e1d10ac0ce4f87d3
+Author: Admin <ductuan28122005@gmail.com>
+Date:   2026-12-07 16:14:44 +0700
+
+    chore: export full git_commit_log.txt for HW06 submission
+
+ git_commit_log.txt | 213 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 213 insertions(+)
+
+commit 0c90a3a0143a467203f884e947e711963f6b09e6
 Author: Admin <ductuan28122005@gmail.com>
 Date:   2026-12-07 16:14:43 +0700
 
