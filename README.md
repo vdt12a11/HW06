@@ -49,5 +49,5 @@
 6. **Agent Skill (G9.5):** [`agent-skill/generator_pseudocode.py`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/agent-skill/generator_pseudocode.py), [`agent-skill/SKILL.md`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/agent-skill/SKILL.md), `agent-skill/architecture_diagram.png`
 7. **OpenAPI Specification (Audited):** [`openapi/eshop_openapi.yaml`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/openapi/eshop_openapi.yaml) & [`openapi/openapi_audit.md`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/openapi/openapi_audit.md)
 8. **Báo cáo lỗi:** [`Bug_Report.md`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/Bug_Report.md)
-9. **AI Audit & Critique:** [`AI_Audit_Report.md`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/AI_Audit_Report.md), [`AI_Critique.md`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/AI_Critique.md), [`Prompt_log.md`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/Prompt_log.md)
+9. **AI Audit & Critique:** [`AI_Audit_Report.md`](AI_Audit_Report.md) *(+ `AI_Audit_Report.pdf`)*, [`AI_Critique.md`](AI_Critique.md) *(+ `AI_Critique.pdf`)*
 10. **Git Commit Log:** [`git_commit_log.txt`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/git_commit_log.txt)

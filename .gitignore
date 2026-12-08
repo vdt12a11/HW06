@@ -1,6 +1,8 @@
 node_modules/
 *.zip
 Slides-*.zip
+Prompt_log.md
+23120397_HW06_AI_API_100/
 .DS_Store
 Thumbs.db
 *.log

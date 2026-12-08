@@ -90,11 +90,30 @@ Toàn bộ **108 test cases AI sinh** đã được sinh viên rà soát thủ c
 
 ---
 
-## 7. Phụ Lục Đính Kèm
-- [`AI_Audit_Report.md`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/AI_Audit_Report.md) (Bảng Kiểm toán 5 cột FIT@HCMUS — 11 Artifacts)
-- [`AI_Critique.md`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/AI_Critique.md) (234 từ — đúng quy định 200–300 từ)
-- [`Prompt_log.md`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/Prompt_log.md) (Nhật ký tương tác prompt đầy đủ)
-- [`Bug_Report.md`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/Bug_Report.md) (18 lỗi thật của EShop SUT)
-- [`reports/EShop_HW06_TestCases.xlsx`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/reports/EShop_HW06_TestCases.xlsx) (Workbook 4 sheets tổng hợp 126 TCs)
-- [`openapi/eshop_openapi.yaml`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/openapi/eshop_openapi.yaml) & [`openapi/openapi_audit.md`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/openapi/openapi_audit.md)
-- [`git_commit_log.txt`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/git_commit_log.txt)
+## 7. Bằng Chứng Thực Thi Thực Tế (Anti-AI-Cheat & Screenshots)
+
+### 7.1. Pre-request Script `X-Student-Id: 23120397` & Newman Local (`localhost:3000`)
+![Newman Console X-Student-Id Part 1](screenshots/console_student_id_1.jpg)
+![Newman Console X-Student-Id Part 2](screenshots/console_student_id_2.jpg)
+
+### 7.2. GitHub Actions CI/CD (Sample Commit A Green vs. Sample Commit B Red)
+![GitHub Actions Overview](screenshots/ci_actions_overview.jpg)
+![GitHub Actions Pass Run](screenshots/ci_pass_run.png)
+![GitHub Actions Fail Run](screenshots/ci_fail_run.png)
+
+### 7.3. GitHub Issues (18 Genuine SUT Bugs kèm Screenshots)
+![GitHub Issues List](screenshots/github_issues.png)
+
+### 7.4. Sơ Đồ Kiến Trúc Agent Skill (Sinh viên tự vẽ — G9.5 Create)
+![Agent Skill Self-Drawn Architecture Diagram](agent-skill/architecture_diagram.png)
+
+---
+
+## 8. Phụ Lục Đính Kèm
+- [`AI_Audit_Report.md`](AI_Audit_Report.md) & `AI_Audit_Report.pdf` (Bảng Kiểm toán 5 cột FIT@HCMUS — 11 Artifacts)
+- [`AI_Critique.md`](AI_Critique.md) & `AI_Critique.pdf` (234 từ — đúng quy định 200–300 từ)
+- [`Bug_Report.md`](Bug_Report.md) & [`Bug_report_link_git_hub.txt`](Bug_report_link_git_hub.txt) (18 lỗi thật của EShop SUT kèm 18 GitHub Issues)
+- [`CICD_Report.md`](CICD_Report.md) & [`.github/workflows/api-tests.yml`](.github/workflows/api-tests.yml)
+- [`reports/EShop_HW06_TestCases.xlsx`](reports/EShop_HW06_TestCases.xlsx) (Workbook 4 sheets tổng hợp 126 TCs)
+- [`openapi/eshop_openapi.yaml`](openapi/eshop_openapi.yaml) & [`openapi/openapi_audit.md`](openapi/openapi_audit.md)
+- [`git_commit_log.txt`](git_commit_log.txt)
