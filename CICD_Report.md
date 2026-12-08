@@ -1,8 +1,8 @@
 # Báo Cáo Tích Hợp CI/CD (GitHub Actions + Newman) — HW06
 
 - **Sinh viên:** VĂN ĐỨC TUẤN (`23120397`)
-- **Workflow File:** [`.github/workflows/api-tests.yml`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/.github/workflows/api-tests.yml)
-- **CI Test Collection:** [`postman/EShop_HW06_CI_Gate.json`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/postman/EShop_HW06_CI_Gate.json)
+- **Workflow File:** [`.github/workflows/api-tests.yml`](.github/workflows/api-tests.yml)
+- **CI Test Collection:** [`postman/EShop_HW06_CI_Gate.json`](postman/EShop_HW06_CI_Gate.json)
 - **Môi trường Runner:** GitHub-hosted `ubuntu-latest` + Node.js 20 + EShop Backend (`http://localhost:3000`)
 
 ---

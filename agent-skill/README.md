@@ -2,8 +2,8 @@
 
 - **Tác giả:** VĂN ĐỨC TUẤN (`23120397`)
 - **Các file trong thư mục:**
-  - [`generator_pseudocode.py`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/agent-skill/generator_pseudocode.py): Mã giả chi tiết kiến trúc 5 tầng (Python dataclass + 5 stage functions).
-  - [`SKILL.md`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/agent-skill/SKILL.md): Agent Skill tái sử dụng trực tiếp cho Antigravity / AI Coding Agents.
+  - [`generator_pseudocode.py`](generator_pseudocode.py): Mã giả chi tiết kiến trúc 5 tầng (Python dataclass + 5 stage functions).
+  - [`SKILL.md`](SKILL.md): Agent Skill tái sử dụng trực tiếp cho Antigravity / AI Coding Agents.
   - `architecture_diagram.png`: **Sơ đồ kiến trúc do sinh viên tự vẽ** *(theo quy định Anti-AI-Cheat Mục 11 — tuyệt đối không dùng AI sinh ảnh)*.
 
 ---

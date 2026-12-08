@@ -59,8 +59,8 @@ Toàn bộ **108 test cases AI sinh** đã được sinh viên rà soát thủ c
 
 ## 4. Danh Sách Các Tính Năng Postman & Newman Đã Khai Thác (Mục 6)
 
-1. **Collections & Nested Folders:** Tổ chức [EShop_HW06_Collection.json](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/postman/EShop_HW06_Collection.json) thành 6 folder tách biệt rõ **Data-Driven** vs. **State/Security/Protocol** cho cả 3 API + bộ [EShop_HW06_CI_Gate.json](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/postman/EShop_HW06_CI_Gate.json) cho CI/CD.
-2. **Environments & Variable Scopes:** Dùng [EShop_Local.postman_environment.json](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/postman/EShop_Local.postman_environment.json) (`baseUrl`, `studentId`, `adminToken`, `userToken` dạng `secret`) kết hợp Collection Variables và Iteration Data Variables.
+1. **Collections & Nested Folders:** Tổ chức [EShop_HW06_Collection.json](postman/EShop_HW06_Collection.json) thành 6 folder tách biệt rõ **Data-Driven** vs. **State/Security/Protocol** cho cả 3 API + bộ [EShop_HW06_CI_Gate.json](postman/EShop_HW06_CI_Gate.json) cho CI/CD.
+2. **Environments & Variable Scopes:** Dùng [EShop_Local.postman_environment.json](postman/EShop_Local.postman_environment.json) (`baseUrl`, `studentId`, `adminToken`, `userToken` dạng `secret`) kết hợp Collection Variables và Iteration Data Variables.
 3. **Collection-Level Pre-request Script (Anti-AI-Cheat):** Tự động tiêm `X-Student-Id: 23120397` và `X-Correlation-ID` trên mọi request và log ra console (`[HW06-23120397] X-Student-Id: 23120397`).
 4. **Programmatic HTTP Calls (`pm.sendRequest`):** Tự động đăng ký + đăng nhập user cô lập trong Pre-request của API 2 và tự động gọi `DELETE /api/products/:id` dọn dẹp DB trong Test Script của API 3.
 5. **Data-Driven Testing (`-d` JSON Datasets):** 3 bộ dữ liệu tách rời (`api1_register_data.json` 35 rows, `api2_coupon_data.json` 33 rows, `api3_products_data.json` 29 rows).
@@ -77,16 +77,16 @@ Toàn bộ **108 test cases AI sinh** đã được sinh viên rà soát thủ c
 | **API 1 (`FR-01` Register)** | 42 | 13 | 29 | **5** | Thiếu validation toàn diện; trùng email; **lộ `password` ở `/users/me` (`EXT-06`)**; lộ stack trace HTML (`EXT-02`); crash `500` với `text/plain` (`EXT-04`). |
 | **API 2 (`FR-09` Coupon)** | 42 | 22 | 20 | **7** | Công thức `percent` trả **`-4,500,000`**; off-by-one `>` ở `min_order_amount`; thiếu JWT `401`; không giới hạn `max_uses`; BOLA `user_id`; **`final_amount = -400,000₫` (`EXT-01`)**; stack trace & crash `500`. |
 | **API 3 (`FR-15` Products)** | 42 | 15 | 27 | **6** | Thiếu hoàn toàn JWT & RBAC Admin trên `POST/PUT/DELETE`; thiếu validation trên cả **`PUT` (`EXT-02`)**; lưu XSS/`javascript:` URI; trả `200` thay vì `404` kể cả **Double-Delete (`EXT-01`)**; stack trace & crash `500`. |
-| **TỔNG CỘNG** | **126** | **50** | **76** | **18** | Chi tiết từng lỗi xem tại [`Bug_Report.md`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/Bug_Report.md) và GitHub Issues. |
+| **TỔNG CỘNG** | **126** | **50** | **76** | **18** | Chi tiết từng lỗi xem tại [`Bug_Report.md`](Bug_Report.md) và GitHub Issues. |
 
 ---
 
 ## 6. Tóm Tắt CI/CD & Agent Skill (G9.5 Create)
 
-- **CI/CD (GitHub Actions):** Cấu hình chi tiết tại [`.github/workflows/api-tests.yml`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/.github/workflows/api-tests.yml) và báo cáo tại [`CICD_Report.md`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/CICD_Report.md).
+- **CI/CD (GitHub Actions):** Cấu hình chi tiết tại [`.github/workflows/api-tests.yml`](.github/workflows/api-tests.yml) và báo cáo tại [`CICD_Report.md`](CICD_Report.md).
   - **Sample Commit A (All-Passing — GREEN):** `e29c1ac` (`https://github.com/vdt12a11/HW06/commit/e29c1ac828511aa2c2f992d8a83ffbea4a4f9d15`)
   - **Sample Commit B (1 Failing Test — RED):** `e5d7d68` (`https://github.com/vdt12a11/HW06/commit/e5d7d68674464c8542014c2d3de6db74dfb41a56`) — bật test hồi quy RBAC `CI-10` phơi bày `BUG-API3-01`.
-- **Agent Skill (AI-Driven API Test Generator — 10 điểm):** Kiến trúc 5 tầng (`SpecParser` → `4-Axis Rule Engine` → `Step-by-Step LLM Orchestrator` → `Audit Gate` → `ArtifactExporter`), xem mã giả tại [`agent-skill/generator_pseudocode.py`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/agent-skill/generator_pseudocode.py), skill tái sử dụng tại [`agent-skill/SKILL.md`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/agent-skill/SKILL.md), và sơ đồ tự vẽ tại `agent-skill/architecture_diagram.png`.
+- **Agent Skill (AI-Driven API Test Generator — 10 điểm):** Kiến trúc 5 tầng (`SpecParser` → `4-Axis Rule Engine` → `Step-by-Step LLM Orchestrator` → `Audit Gate` → `ArtifactExporter`), xem mã giả tại [`agent-skill/generator_pseudocode.py`](agent-skill/generator_pseudocode.py), skill tái sử dụng tại [`agent-skill/SKILL.md`](agent-skill/SKILL.md), và sơ đồ tự vẽ tại `agent-skill/architecture_diagram.png`.
 
 ---
 

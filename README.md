@@ -34,20 +34,20 @@
 | **Test Cases Executed** | **126** | 42 TCs / API — Chạy thực tế qua Newman trên `http://localhost:3000` (0 script errors) |
 | **Test Cases Passed** | **50** | API 1: 13; API 2: 22; API 3: 15 |
 | **Test Cases Failed** | **76** | API 1: 29; API 2: 20; API 3: 27 — 100% là **Genuine SUT Bugs** |
-| **Number of Genuine Bugs** | **18** | API 1: 5 bugs; API 2: 7 bugs; API 3: 6 bugs — Xem [`Bug_Report.md`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/Bug_Report.md) |
+| **Number of Genuine Bugs** | **18** | API 1: 5 bugs; API 2: 7 bugs; API 3: 6 bugs — Xem [`Bug_Report.md`](Bug_Report.md) |
 | **CI/CD Sample Commits** | **2** | All-Passing (GREEN): [`e29c1ac`](https://github.com/vdt12a11/HW06/commit/e29c1ac828511aa2c2f992d8a83ffbea4a4f9d15) \| 1 Failing (RED): [`e5d7d68`](https://github.com/vdt12a11/HW06/commit/e5d7d68674464c8542014c2d3de6db74dfb41a56) |
 
 ---
 
 ## 3. Danh Mục Tài Liệu & Báo Cáo Nộp Bài
 
-1. **Báo cáo chính:** [`Main_report.md`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/Main_report.md) *(+ `Main_report.pdf`)*
-2. **Postman Collections & Datasets:** [`postman/EShop_HW06_Collection.json`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/postman/EShop_HW06_Collection.json), [`postman/EShop_HW06_CI_Gate.json`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/postman/EShop_HW06_CI_Gate.json), [`postman/EShop_Local.postman_environment.json`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/postman/EShop_Local.postman_environment.json), `postman/data/*.json`
-3. **Newman HTML Reports:** [`reports/newman-full-report.html`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/reports/newman-full-report.html) & 6 báo cáo chi tiết từng API
-4. **Excel Test Cases & Summary:** [`reports/EShop_HW06_TestCases.xlsx`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/reports/EShop_HW06_TestCases.xlsx)
-5. **Báo cáo CI/CD:** [`CICD_Report.md`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/CICD_Report.md) & [`.github/workflows/api-tests.yml`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/.github/workflows/api-tests.yml)
-6. **Agent Skill (G9.5):** [`agent-skill/generator_pseudocode.py`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/agent-skill/generator_pseudocode.py), [`agent-skill/SKILL.md`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/agent-skill/SKILL.md), `agent-skill/architecture_diagram.png`
-7. **OpenAPI Specification (Audited):** [`openapi/eshop_openapi.yaml`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/openapi/eshop_openapi.yaml) & [`openapi/openapi_audit.md`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/openapi/openapi_audit.md)
-8. **Báo cáo lỗi:** [`Bug_Report.md`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/Bug_Report.md)
+1. **Báo cáo chính:** [`Main_report.md`](Main_report.md) *(+ `Main_report.pdf`)*
+2. **Postman Collections & Datasets:** [`postman/EShop_HW06_Collection.json`](postman/EShop_HW06_Collection.json), [`postman/EShop_HW06_CI_Gate.json`](postman/EShop_HW06_CI_Gate.json), [`postman/EShop_Local.postman_environment.json`](postman/EShop_Local.postman_environment.json), `postman/data/*.json`
+3. **Newman HTML Reports:** [`reports/newman-full-report.html`](reports/newman-full-report.html) & 6 báo cáo chi tiết từng API
+4. **Excel Test Cases & Summary:** [`reports/EShop_HW06_TestCases.xlsx`](reports/EShop_HW06_TestCases.xlsx)
+5. **Báo cáo CI/CD:** [`CICD_Report.md`](CICD_Report.md) & [`.github/workflows/api-tests.yml`](.github/workflows/api-tests.yml)
+6. **Agent Skill (G9.5):** [`agent-skill/generator_pseudocode.py`](agent-skill/generator_pseudocode.py), [`agent-skill/SKILL.md`](agent-skill/SKILL.md), `agent-skill/architecture_diagram.png`
+7. **OpenAPI Specification (Audited):** [`openapi/eshop_openapi.yaml`](openapi/eshop_openapi.yaml) & [`openapi/openapi_audit.md`](openapi/openapi_audit.md)
+8. **Báo cáo lỗi:** [`Bug_Report.md`](Bug_Report.md)
 9. **AI Audit & Critique:** [`AI_Audit_Report.md`](AI_Audit_Report.md) *(+ `AI_Audit_Report.pdf`)*, [`AI_Critique.md`](AI_Critique.md) *(+ `AI_Critique.pdf`)*
-10. **Git Commit Log:** [`git_commit_log.txt`](file:///d:/Học%20Tập/Kiem%20thu%20phan%20mem/HW06/git_commit_log.txt)
+10. **Git Commit Log:** [`git_commit_log.txt`](git_commit_log.txt)
