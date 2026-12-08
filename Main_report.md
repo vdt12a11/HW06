@@ -111,7 +111,7 @@ Toàn bộ **108 test cases AI sinh** đã được sinh viên rà soát thủ c
 
 ## 8. Phụ Lục Đính Kèm
 - [`AI_Audit_Report.md`](AI_Audit_Report.md) & `AI_Audit_Report.pdf` (Bảng Kiểm toán 5 cột FIT@HCMUS — 11 Artifacts)
-- [`AI_Critique.md`](AI_Critique.md) & `AI_Critique.pdf` (234 từ — đúng quy định 200–300 từ)
+- [`AI_Critique.md`](AI_Critique.md) & `AI_Critique.pdf` (258 từ — đúng quy định 200–300 từ)
 - [`Bug_Report.md`](Bug_Report.md) & [`Bug_report_link_git_hub.txt`](Bug_report_link_git_hub.txt) (18 lỗi thật của EShop SUT kèm 18 GitHub Issues)
 - [`CICD_Report.md`](CICD_Report.md) & [`.github/workflows/api-tests.yml`](.github/workflows/api-tests.yml)
 - [`reports/EShop_HW06_TestCases.xlsx`](reports/EShop_HW06_TestCases.xlsx) (Workbook 4 sheets tổng hợp 126 TCs)
